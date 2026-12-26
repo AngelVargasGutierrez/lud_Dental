@@ -60,7 +60,12 @@ nav .btn{padding:9px 18px;font-size:.92rem}
 .vidwrap{position:absolute;inset:0;background:var(--ink);transform-origin:50% 50%;will-change:transform,opacity,border-radius;overflow:hidden}
 .vidwrap video{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-aspect-ratio:1/1){.vidwrap video{object-fit:contain}}
-.cue{position:absolute;left:24px;bottom:24px;color:#fff;font-size:.85rem;letter-spacing:.04em;display:flex;align-items:center;gap:10px;opacity:.85}
+.vidtext{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;color:#fff;padding:14vh 20px 5vh;pointer-events:none;will-change:opacity,transform}
+.vt-h{font-size:clamp(2rem,4.4vw,4rem);max-width:16ch;text-shadow:0 2px 40px rgba(8,20,43,.6)}
+.vt-b{display:flex;flex-direction:column;align-items:center;gap:22px}
+.btn-white{background:#fff;color:var(--ink);pointer-events:auto;box-shadow:0 10px 40px -10px rgba(0,0,0,.5)}
+.btn-white:hover{transform:scale(1.04)}
+.cue{position:static;color:#fff;font-size:.85rem;letter-spacing:.04em;display:flex;align-items:center;gap:10px;opacity:.85}
 .cue i{width:1.5px;height:34px;background:linear-gradient(#fff,transparent);display:block;animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
@@ -224,7 +229,10 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
   </div>
   <div class="vidwrap" id="vidwrap">
     <video id="v1" autoplay muted loop playsinline preload="auto" aria-label="Animación: los dientes se alinean con el arco de ortodoncia"><source src="media/inicio.mp4" type="video/mp4"></video>
-    <div class="cue" aria-hidden="true"><i></i>Desliza</div>
+    <div class="vidtext" id="vidtext">
+      <h2 class="vt-h">Tu sonrisa, alineada con precisión.</h2>
+      <div class="vt-b"><a class="btn btn-white" href="#cita">Reservar primera consulta</a><div class="cue" aria-hidden="true"><i></i>Desliza</div></div>
+    </div>
   </div>
 </div></header>
 
@@ -419,6 +427,7 @@ let gl3=null;
 /* progreso 0..1 de una sección alta con contenido fijo */
 const prog=el=>{const b=el.getBoundingClientRect();return cl(-b.top/Math.max(1,b.height-innerHeight))};
 
+const vt=$("#vidtext");
 const hero=$("#hero"),vw=$("#vidwrap"),hc=$("#heroCopy"),nav=$("#nav");
 const stText=$("#stText");
 stText.innerHTML=stText.textContent.split(" ").map(w=>`<span class="w">${w}</span>`).join(" ");
@@ -439,7 +448,7 @@ addEventListener("load",()=>{setTreatHeight();req()});
 let tick=false;
 function frame(){
   tick=false;
-  nav.classList.toggle("solid",RM||scrollY>innerHeight*.9);
+  nav.classList.toggle("solid",RM||scrollY>60);
   if(RM){
     placeTeeth(1);
     wire.setAttribute("stroke-dashoffset",0);dots.forEach(d=>d.setAttribute("opacity",1));
@@ -452,6 +461,7 @@ function frame(){
   vw.style.borderRadius=(46*k)+"px";
   vw.style.opacity=1-ease((p-.35)/.55);
   vw.style.pointerEvents=p>.7?"none":"auto";
+  const vtO=1-ease(p/.22);vt.style.opacity=vtO;vt.style.transform=`translateY(${-30*(1-vtO)}px)`;
   const hcIn=ease((p-.3)/.5);
   hc.style.opacity=hcIn;
   hc.style.transform=`translateY(${(1-hcIn)*40}px)`;
