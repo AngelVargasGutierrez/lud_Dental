@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sonrisa Armónica ortodoncia</title>
-<meta name="description" content="Clínica de ortodoncia en Tacna: brackets, alineadores invisibles y ortodoncia infantil. Reserva tu primera consulta.">
+<meta name="description" content="Ortodoncia en Tacna: brackets, alineadores invisibles y limpieza. Reserva tu primera consulta.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Diseño: página de producto guiada por el scroll. Un video a pantalla completa que se retira, secciones fijas que cambian de contenido y una tira horizontal de tratamientos. Tema único claro con bloques oscuros. */
+/* Diseño: una dentadura 3D fija que gira y cambia con cada sección, sobre fondos de color que se funden entre sí. Título gigante por tratamiento con su deslizador Antes y Después. Al inicio, un video de apertura. */
 :root{
   color-scheme:light;
-  --ink:#0c1d3a;
-  --muted:#52627d;
-  --blue:#1650e0;
+  --ink:#0d1445;
+  --muted:#5a6380;
+  --blue:#1f41e0;
   --mint:#18b890;
   --paper:#f6f9ff;
   --line:#d6e0f2;
@@ -23,96 +23,115 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.6;font-size:1.0625rem;overflow-x:clip}
+body{font-family:var(--body);color:var(--ink);background:#f7c3b5;line-height:1.55;font-size:1.0625rem;overflow-x:clip}
 h1,h2,h3{font-family:var(--display);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1120px;margin:auto;padding:0 20px}
-section{position:relative}
 h2{font-size:clamp(2.1rem,4.6vw,3.6rem)}
 .lead{color:var(--muted);max-width:60ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:99px;font:600 1rem var(--body);border:1.5px solid transparent;cursor:pointer;transition:background .2s,transform .2s,color .2s}
-.btn-primary{background:var(--blue);color:#fff}
-.btn-primary:hover{background:#0f3fb8;transform:scale(1.03)}
-.btn-ghost{border-color:currentColor}
-.btn-ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:99px;font:600 1rem var(--body);border:1.5px solid transparent;cursor:pointer;transition:background .2s,transform .2s}
+.btn-primary,.btn-blue{background:var(--blue);color:#fff}
+.btn-primary:hover,.btn-blue:hover{background:#1632b8;transform:scale(1.03)}
+.btn-white{background:#fff;color:var(--ink);box-shadow:0 10px 40px -10px rgba(0,0,0,.5);pointer-events:auto}
+.btn-white:hover{transform:scale(1.04)}
+
+/* capas fijas: arcos, nombre gigante, dentadura 3D */
+#arcs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#arcs i{position:absolute;bottom:-2px;border-radius:999px 999px 0 0;background:rgba(255,255,255,.16)}
+#arcs i:nth-child(1){left:3%;width:19vw;height:62vh}
+#arcs i:nth-child(2){left:40%;width:24vw;height:78vh}
+#arcs i:nth-child(3){right:4%;width:17vw;height:54vh}
+#wm{position:fixed;left:50%;top:calc(64px + 3vh);transform:translateX(-50%);z-index:0;pointer-events:none;font:700 clamp(5rem,23vw,25rem)/.9 var(--display);letter-spacing:-.06em;color:#0d1445;white-space:nowrap;will-change:transform,opacity}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;z-index:1;pointer-events:none}
 
 /* barra superior */
 nav{position:fixed;top:0;left:0;right:0;z-index:50;color:#fff;transition:background .3s,color .3s,border-color .3s;border-bottom:1px solid transparent}
-nav.solid{background:rgba(246,249,255,.82);backdrop-filter:saturate(180%) blur(18px);color:var(--ink);border-color:var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+nav.solid{background:rgba(246,249,255,.82);backdrop-filter:saturate(180%) blur(18px);color:var(--ink);border-color:rgba(13,20,69,.1)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;max-width:1280px}
 .logo{font:700 1.2rem var(--display);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
 .logo svg{width:26px;height:26px}
-.links{display:flex;gap:28px;font-size:.92rem;opacity:.85}
+.links{display:flex;gap:28px;font-size:.92rem;opacity:.9}
 .links a:hover{opacity:1}
 nav .btn{padding:9px 18px;font-size:.92rem}
 @media(max-width:760px){.links{display:none}}
 
-/* 1. inicio: video a pantalla completa que se retira */
+/* WhatsApp flotante */
+.wa-fab{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;background:#22c55e;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.4);transition:transform .2s}
+.wa-fab:hover{transform:scale(1.08)}
+.wa-fab svg{width:30px;height:30px;fill:#fff}
+
+/* 1. apertura: video a pantalla completa que se retira y deja ver la dentadura */
 .track{position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-#hero{height:230vh}
-.hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 20px;max-width:1120px;margin:auto;opacity:0;will-change:transform,opacity}
-.hero-copy h1{font-size:clamp(2.6rem,7vw,6rem);max-width:12ch;margin-bottom:22px}
-.hero-copy h1 span{color:var(--blue)}
-.hero-copy .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.hero-copy .btn-ghost{color:var(--ink)}
-.vidwrap{position:absolute;inset:0;background:var(--ink);transform-origin:50% 50%;will-change:transform,opacity,border-radius;overflow:hidden}
+#hero{height:300vh;z-index:3}
+.vidwrap{position:absolute;inset:0;background:#0a1830;transform-origin:50% 50%;will-change:transform,opacity,border-radius;overflow:hidden;z-index:3}
 .vidwrap video{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-aspect-ratio:1/1){.vidwrap video{object-fit:contain}}
 .vidtext{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;color:#fff;padding:14vh 20px 5vh;pointer-events:none;will-change:opacity,transform}
 .vt-h{font-size:clamp(2rem,4.4vw,4rem);max-width:16ch;text-shadow:0 2px 40px rgba(8,20,43,.6)}
 .vt-b{display:flex;flex-direction:column;align-items:center;gap:22px}
-.btn-white{background:#fff;color:var(--ink);pointer-events:auto;box-shadow:0 10px 40px -10px rgba(0,0,0,.5)}
-.btn-white:hover{transform:scale(1.04)}
-.cue{position:static;color:#fff;font-size:.85rem;letter-spacing:.04em;display:flex;align-items:center;gap:10px;opacity:.85}
+.cue{color:#fff;font-size:.85rem;letter-spacing:.04em;display:flex;align-items:center;gap:10px;opacity:.85}
 .cue i{width:1.5px;height:34px;background:linear-gradient(#fff,transparent);display:block;animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.h0{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding:0 clamp(20px,4vw,60px) 7vh;color:var(--ink);opacity:0}
+.h0 h1{font-size:clamp(1.9rem,3.6vw,3.2rem);max-width:11ch}
+.h0 p{max-width:34ch;font-size:.98rem;margin-bottom:16px}
+@media(max-width:760px){.h0{flex-direction:column;align-items:flex-start}}
 
-/* 2. texto que se ilumina palabra por palabra */
-#statement{padding:18vh 0}
-#statement p{font:700 clamp(1.9rem,4.8vw,3.9rem)/1.12 var(--display);letter-spacing:-.03em;max-width:20em}
-#statement .w{opacity:.16}
+/* escenas de tratamiento */
+.scene{position:relative;z-index:2}
+.pin{position:sticky;top:0;height:100vh;height:100svh;padding:0 clamp(20px,4vw,60px) 7vh;display:flex;flex-direction:column;justify-content:flex-end;color:var(--tc)}
+.scene.w{--tc:#fff}.scene.n{--tc:var(--ink)}
+.pin .row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.big{font:700 clamp(3.4rem,11vw,10rem)/.9 var(--display);letter-spacing:-.045em}
+.side{max-width:370px}
+.side p{margin-bottom:14px}
+.ba{display:flex;align-items:center;gap:12px;font-size:.88rem;font-weight:600;margin:4px 0 22px}
+.ba i{flex:1;height:2px;background:rgba(127,127,160,.35);position:relative;display:block}
+.ba b{position:absolute;left:0;top:0;height:2px;width:0;background:var(--tc)}
+.specs{display:flex;gap:12px 30px;flex-wrap:wrap;margin-bottom:22px}
+.specs dt{font-size:.78rem;opacity:.8}
+.specs dd{font:700 1.2rem var(--display);letter-spacing:-.01em}
+.lnk{font-weight:600;border-bottom:2px solid currentColor;padding-bottom:2px}
+.pin.stack{align-items:flex-start;justify-content:center}
+.pin.stack.r{align-items:flex-end}
+.pin.stack .col{max-width:none;width:min(46vw,640px)}
+.pin.stack .big{font-size:clamp(3rem,7.2vw,6.8rem)}
+.pin.stack .big{margin-bottom:18px}
+@media(max-width:760px){
+  .pin .row{flex-direction:column;align-items:flex-start;gap:16px}
+  .pin.stack,.pin.stack.r{justify-content:flex-end;align-items:flex-start}
+  .pin.stack .col{width:100%}
+  .big{font-size:clamp(3rem,16vw,5rem)}
+  .side p{font-size:.95rem}
+}
 
-/* 3. alineación guiada por el scroll */
-#align{height:340vh;background:var(--ink);color:#fff}
-#align .stage{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;max-width:1180px;margin:auto;padding:0 20px}
-.cap{position:relative;min-height:15rem}
-.cap div{position:absolute;inset:0 auto auto 0;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
-.cap div.on{opacity:1;transform:none}
-.cap small{display:block;color:var(--mint);font:700 .9rem var(--display);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
-.cap h2{font-size:clamp(2rem,4.2vw,3.4rem);margin-bottom:14px}
-.cap p{color:#a9b9d6;max-width:30ch}
-#archwrap{position:relative;width:100%;aspect-ratio:1.15;max-height:78vh;margin:auto}
-#arch,#gl{position:absolute;inset:0;width:100%;height:100%}
-#gl{display:none}
-.gl-on #gl{display:block}.gl-on #arch{display:none}
-/* franja de texto */
-.marquee{overflow:hidden;white-space:nowrap;padding:3vh 0;border-block:1px solid var(--line);background:#fff}
+/* contenido posterior: cubre la dentadura */
+.after{position:relative;z-index:4;background:var(--paper)}
+.marquee{overflow:hidden;white-space:nowrap;padding:3vh 0;border-bottom:1px solid var(--line);background:#fff}
 .marquee div{display:inline-flex;animation:mq 38s linear infinite}
 .marquee span{font:700 clamp(2.4rem,7vw,5.6rem)/1 var(--display);letter-spacing:-.03em;padding-right:.6em;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
 .marquee span:nth-child(even){color:var(--blue);-webkit-text-stroke:0}
 @keyframes mq{to{transform:translateX(-50%)}}
-.rm .marquee div{animation:none}
-.meter{position:absolute;left:20px;right:20px;bottom:6vh;height:3px;background:#243a5e;border-radius:3px;max-width:1140px;margin:auto}
-.meter i{display:block;height:100%;width:0;background:var(--mint);border-radius:3px}
-@media(max-width:860px){#align .stage{grid-template-columns:1fr;align-content:center;gap:10px}.cap{min-height:12rem;order:2}#archwrap{max-height:44vh;order:1}}
 
-/* 4. tratamientos en horizontal */
-#treat{background:var(--paper)}
-#treat .stage{display:flex;flex-direction:column;justify-content:center;gap:34px}
-#treat .head{max-width:1120px;margin:0 auto;width:100%;padding:0 20px}
-.strip{display:flex;gap:20px;padding:0 max(20px,calc((100vw - 1120px)/2 + 20px));width:max-content;will-change:transform}
-.tc{flex:0 0 min(78vw,400px);min-height:min(56vh,430px);background:#fff;border:1px solid var(--line);border-radius:32px;padding:30px;display:flex;flex-direction:column}
-.tc .n{font:700 .95rem var(--display);color:var(--blue);font-variant-numeric:tabular-nums}
-.tc h3{font-size:clamp(1.7rem,3vw,2.2rem);margin:14px 0 12px}
-.tc p{color:var(--muted)}
-.tc .d{margin-top:auto;padding-top:22px;border-top:1px solid var(--line);font-weight:600;font-variant-numeric:tabular-nums}
-.tc .d small{display:block;color:var(--muted);font-weight:400;font-size:.85rem}
-.tc.dk{background:var(--ink);color:#fff;border-color:var(--ink)}
-.tc.dk p{color:#a9b9d6}.tc.dk .n{color:var(--mint)}.tc.dk .d{border-color:#243a5e}.tc.dk .d small{color:#a9b9d6}
+#statement{padding:18vh 0}
+#statement p{font:700 clamp(1.9rem,4.8vw,3.9rem)/1.12 var(--display);letter-spacing:-.03em;max-width:20em}
+#statement .w{opacity:.16}
 
-/* tipos de mordida */
+.tt-sec{padding:6vh 0 14vh}
+.tt{margin-top:34px;border-top:2px solid var(--ink)}
+.tr{display:grid;grid-template-columns:44px 1.1fr 1.6fr 150px 150px;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.tr:hover{background:#fff}
+.tr .n{font:700 .95rem var(--display);color:var(--blue);font-variant-numeric:tabular-nums}
+.tr h3{font-size:1.3rem}
+.tr p{color:var(--muted);font-size:.98rem}
+.tr .d{font-weight:600;font-variant-numeric:tabular-nums}
+.tr .d small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.tr .d.r{text-align:right}
+@media(max-width:860px){.tr{grid-template-columns:34px 1fr 1fr;row-gap:6px}.tr p{grid-column:2/4}.tr .d.r{text-align:left}}
+.note{color:var(--muted);font-size:.82rem;margin-top:22px}
+
 .bite{padding:12vh 0;background:#fff;border-block:1px solid var(--line)}
 .bite-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .bite-grid>div{padding:28px;border-right:1px solid var(--line)}
@@ -122,7 +141,6 @@ nav .btn{padding:9px 18px;font-size:.92rem}
 .bite-grid p{color:var(--muted);font-size:.96rem}
 @media(max-width:760px){.bite-grid{grid-template-columns:1fr}.bite-grid>div{border-right:0;border-bottom:1px solid var(--line)}.bite-grid>div:last-child{border-bottom:0}}
 
-/* 5. proceso con video fijo */
 #proceso{background:var(--ink);color:#fff;padding:14vh 0}
 .proc{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;margin-top:40px;align-items:start}
 .proc .steps{padding:8vh 0 18vh}
@@ -130,27 +148,23 @@ nav .btn{padding:9px 18px;font-size:.92rem}
 .step.on{opacity:1}
 .step b{font:700 1rem var(--display);color:var(--mint);font-variant-numeric:tabular-nums}
 .step h3{font-size:clamp(2rem,4vw,3.2rem);margin:8px 0 12px}
-.step p{color:#a9b9d6;max-width:34ch;font-size:1.15rem}
-.phone{position:sticky;top:calc(50vh - 280px);width:min(100%,290px);margin:0 auto;aspect-ratio:9/16;max-height:560px;border-radius:44px;padding:10px;background:#1d355c;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.step p{color:#aeb6dc;max-width:34ch;font-size:1.15rem}
+.phone{position:sticky;top:calc(50vh - 280px);width:min(100%,290px);margin:0 auto;aspect-ratio:9/16;max-height:560px;border-radius:44px;padding:10px;background:#1d2a6b;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
 .phone video{width:100%;height:100%;object-fit:cover;border-radius:34px;display:block;background:#f6f9ff}
 @media(max-width:860px){.proc{grid-template-columns:1fr}.phone{position:relative;top:0;order:-1;width:230px}.step{min-height:34vh}.proc .steps{padding:0}}
 
-/* cifras */
 .nums{padding:16vh 0}
 .nums .row{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
 .nums b{display:block;font:700 clamp(2.6rem,6vw,4.8rem)/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .nums span{color:var(--muted);font-size:.95rem}
 @media(max-width:760px){.nums .row{grid-template-columns:1fr 1fr}}
 
-/* opiniones */
 .reviews{padding:0 0 14vh}
 .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px;margin-top:34px}
 .quote{border-left:3px solid var(--blue);padding-left:20px}
 .quote p{font:500 1.3rem/1.4 var(--display);margin-bottom:12px;letter-spacing:-.01em}
 .quote cite{font-style:normal;color:var(--muted);font-size:.9rem}
-.note{color:var(--muted);font-size:.82rem;margin-top:22px}
 
-/* preguntas */
 .faq{max-width:780px;padding-bottom:14vh}
 details{border-bottom:1px solid var(--line);padding:20px 0}
 summary{cursor:pointer;font:600 1.1rem var(--body);list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -160,7 +174,6 @@ details[open] summary::after{content:"\2212"}
 details p{color:var(--muted);margin-top:10px;max-width:65ch}
 .faq h2{margin-bottom:20px}
 
-/* reserva */
 #cita{background:#fff;border-top:1px solid var(--line);padding:14vh 0}
 .book{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
 @media(max-width:900px){.book{grid-template-columns:1fr}}
@@ -171,7 +184,7 @@ form{background:var(--paper);border:1px solid var(--line);border-radius:28px;pad
 label,.lab{display:block;font-size:.88rem;font-weight:600;margin-bottom:6px}
 .f{margin-bottom:18px}
 input,select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink);transition:border-color .2s}
-input:focus,select:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(22,80,224,.14)}
+input:focus,select:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(31,65,224,.14)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:480px){.row2{grid-template-columns:1fr}}
 .slots{display:flex;flex-wrap:wrap;gap:8px}
@@ -185,20 +198,21 @@ input:focus,select:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px
 .f.bad input,.f.bad select{border-color:#b42323}
 .ok{display:none;background:#e7f8f2;border:1px solid #98e0cc;border-radius:12px;padding:16px;margin-top:16px;font-size:.95rem}
 .ok a{color:var(--blue);font-weight:600;text-decoration:underline}
-footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:.88rem}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:.88rem;background:var(--paper)}
 
-/* aparición suave: solo si hay JavaScript */
 .js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 
-/* movimiento reducido: sin secciones fijas ni efectos */
-.rm .track{height:auto!important}
-.rm .stage{position:relative;height:auto;padding:12vh 0}
-.rm #hero .stage{padding:0}
-.rm .vidwrap{position:relative;height:60vh}
-.rm .hero-copy{position:relative;opacity:1;padding:10vh 20px}
-.rm .strip{width:auto;overflow-x:auto;transform:none!important}
-.rm .cap{min-height:0}.rm .cap div{position:relative;opacity:1;transform:none;margin-bottom:24px}
+/* modo plano: movimiento reducido o sin WebGL. Cada tratamiento es un bloque de color. */
+.flat #gl,.flat #wm,.flat #arcs{display:none}
+.flat #hero{height:auto}
+.flat #hero .stage{position:relative;height:auto}
+.flat .vidwrap{position:relative;height:62vh}
+.flat .h0{position:relative;opacity:1;background:#f7c3b5;padding-top:8vh;flex-wrap:wrap}
+.flat .scene{height:auto!important;background:var(--sbg)}
+.flat .pin{position:relative;height:auto;min-height:70vh;padding-top:10vh}
+.flat .ba{display:none}
+.rm .marquee div{animation:none}
 .rm .step{opacity:1;min-height:0;padding:30px 0}
 .rm .phone{position:relative;top:0}
 .rm #statement .w{opacity:1}
@@ -208,24 +222,26 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
 </head>
 <body>
 
+<div id="arcs" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="wm" aria-hidden="true">Sonrisa</div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#inicio" aria-label="Sonrisa Armónica, inicio">
-    <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#1650e0"/><path d="M6 11q8 10 16 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="19.5" r="1.8" fill="#18b890"/></svg>
+    <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#1f41e0"/><path d="M6 11q8 10 16 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="19.5" r="1.8" fill="#18b890"/></svg>
     Sonrisa Armónica
   </a>
-  <div class="links"><a href="#tratamientos">Tratamientos</a><a href="#proceso">Proceso</a><a href="#opiniones">Opiniones</a><a href="#faq">Preguntas</a></div>
+  <div class="links"><a href="#orto">Ortodoncia</a><a href="#alin">Alineadores</a><a href="#limp">Limpieza</a><a href="#proceso">Proceso</a><a href="#faq">Preguntas</a></div>
   <a class="btn btn-primary" href="#cita">Reservar cita</a>
 </div></nav>
 
-<!-- 1. INICIO -->
+<a class="wa-fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.8 1.5 5.6 1.5C23 28.5 28.6 22.900 28.600 16S23 3 16 3zm0 23.300c-1.800 0-3.500-.5-5-1.400l-.4-.2-4.400 1.200 1.200-4.300-.3-.4a10.200 10.200 0 0 1-1.600-5.500C5.500 9.500 10.200 5 16 5s10.500 4.600 10.500 10.300S21.800 26.300 16 26.300zm5.700-7.600c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.600 8.600 0 0 1-4.300-3.700c-.3-.6.300-.5.900-1.600.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100c.2.200 2.100 3.300 5.200 4.500 1.900.8 2.700.9 3.600.7.600-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500-.3-.2-.6-.4z"/></svg></a>
+
+<!-- 1. APERTURA Y ESCENA 0 -->
 <header class="track" id="hero"><div class="stage" id="inicio">
-  <div class="hero-copy" id="heroCopy">
-    <h1>Dientes alineados. <span>Mordida estable.</span></h1>
-    <p class="lead">Ortodoncia en Tacna con escáner 3D y un precio cerrado desde la primera consulta, que es gratuita.</p>
-    <div class="cta">
-      <a class="btn btn-primary" href="#cita">Reservar primera consulta</a>
-      <a class="btn btn-ghost" href="#tratamientos">Ver tratamientos</a>
-    </div>
+  <div class="h0" id="h0">
+    <h1>Tu ortodoncista en Tacna, sin sorpresas</h1>
+    <div><p>Primero revisamos y te explicamos qué necesitas y cuánto cuesta. Tú decides si empezamos.</p><a class="btn btn-blue" href="#cita">Reservar por WhatsApp</a></div>
   </div>
   <div class="vidwrap" id="vidwrap">
     <video id="v1" autoplay muted loop playsinline preload="auto" aria-label="Animación: los dientes se alinean con el arco de ortodoncia"><source src="media/inicio.mp4" type="video/mp4"></video>
@@ -236,42 +252,67 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
   </div>
 </div></header>
 
-<!-- 2. DECLARACIÓN -->
+<!-- 2. ORTODONCIA -->
+<section class="scene w" id="orto" style="height:270vh;--sbg:#1f41e0"><div class="pin">
+  <div class="row">
+    <h2 class="big">Ortodoncia</h2>
+    <div class="side">
+      <p>Alineamos los dientes poco a poco con brackets y controles periódicos. Para adolescentes y adultos.</p>
+      <div class="ba"><span>Antes</span><i><b data-bar></b></i><span>Después</span></div>
+      <dl class="specs"><div><dt>Precio al mes</dt><dd>Desde S/ 150</dd></div><div><dt>Duración</dt><dd>1 a 2 años</dd></div><div><dt>Control</dt><dd>Cada mes</dd></div></dl>
+      <a class="lnk" data-wa="Hola, quiero consultar por ortodoncia" href="#cita">Consultar por ortodoncia</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- 3. ALINEADORES -->
+<section class="scene w" id="alin" style="height:270vh;--sbg:#0e6f63"><div class="pin stack r">
+  <div class="col">
+    <h2 class="big">Alineadores</h2>
+    <div class="side">
+      <p>Férulas transparentes y removibles, diseñadas sobre tu escáner 3D. Casi nadie nota que las llevas.</p>
+      <div class="ba"><span>Antes</span><i><b data-bar></b></i><span>Después</span></div>
+      <dl class="specs"><div><dt>Precio al mes</dt><dd>Desde S/ 220</dd></div><div><dt>Duración</dt><dd>12 a 18 meses</dd></div><div><dt>Control</dt><dd>Cada 6 semanas</dd></div></dl>
+      <a class="lnk" data-wa="Hola, quiero consultar por alineadores" href="#cita">Consultar por alineadores</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- 4. LIMPIEZA -->
+<section class="scene n" id="limp" style="height:250vh;--sbg:#dcd3ff"><div class="pin stack">
+  <div class="col">
+    <h2 class="big">Limpieza</h2>
+    <div class="side">
+      <p>Retiramos el sarro y la placa que el cepillo no alcanza, y pulimos. Para todos, aunque no te duela nada.</p>
+      <div class="ba"><span>Antes</span><i><b data-bar></b></i><span>Después</span></div>
+      <dl class="specs"><div><dt>Precio</dt><dd>Desde S/ 80</dd></div><div><dt>Duración</dt><dd>40 minutos</dd></div><div><dt>Citas</dt><dd>1</dd></div></dl>
+      <a class="lnk" data-wa="Hola, quiero consultar por una limpieza" href="#cita">Consultar por limpieza</a>
+    </div>
+  </div>
+</div></section>
+
+<div class="after">
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Ortodoncia</span><span>Alineadores</span><span>Limpieza</span><span>Retenedores</span><span>Sonrisa Armónica</span>
+  <span>Ortodoncia</span><span>Alineadores</span><span>Limpieza</span><span>Retenedores</span><span>Sonrisa Armónica</span>
+</div></div>
+
 <section id="statement"><div class="wrap">
   <p id="stText">Cada sonrisa es distinta, y tu plan también. Escaneamos, simulamos el resultado y te damos el precio antes de empezar.</p>
 </div></section>
 
-<div class="marquee" aria-hidden="true"><div><span>Alineadores invisibles</span><span>Brackets estéticos</span><span>Ortodoncia infantil</span><span>Retenedores</span><span>Sonrisa Armónica</span><span>Alineadores invisibles</span><span>Brackets estéticos</span><span>Ortodoncia infantil</span><span>Retenedores</span><span>Sonrisa Armónica</span></div></div>
-
-<!-- 3. ALINEACIÓN -->
-<section class="track" id="align"><div class="stage">
-  <div class="cap" id="caps">
-    <div class="on"><small>Antes</small><h2>Dientes rotados y apiñados</h2><p>El escáner 3D mide cada diente y la mordida.</p></div>
-    <div><small>Durante</small><h2>El arco guía cada pieza</h2><p>Un control corto cada 4 a 6 semanas.</p></div>
-    <div><small>Después</small><h2>Una sonrisa que dura</h2><p>Retenedores a medida mantienen el resultado.</p></div>
+<section class="tt-sec" id="tratamientos"><div class="wrap">
+  <h2 class="rv">Todos los tratamientos</h2>
+  <p class="lead rv" style="margin-top:14px">Duración media que vemos en consulta. El diagnóstico define la definitiva.</p>
+  <div class="tt rv" role="list">
+    <div class="tr" role="listitem"><span class="n">01</span><h3>Alineadores invisibles</h3><p>Férulas cambiadas cada 7 a 14 días. Se usan 22 horas al día.</p><span class="d">12 a 18 meses<small>casos leves y moderados</small></span><span class="d r">Desde S/ 220<small>al mes</small></span></div>
+    <div class="tr" role="listitem"><span class="n">02</span><h3>Brackets estéticos</h3><p>Zafiro o cerámica del color del diente. Para apiñamiento severo.</p><span class="d">14 a 24 meses<small>todos los casos</small></span><span class="d r">Desde S/ 190<small>al mes</small></span></div>
+    <div class="tr" role="listitem"><span class="n">03</span><h3>Brackets metálicos</h3><p>La opción más económica y más probada. Con ligas de color.</p><span class="d">14 a 24 meses<small>todos los casos</small></span><span class="d r">Desde S/ 150<small>al mes</small></span></div>
+    <div class="tr" role="listitem"><span class="n">04</span><h3>Ortodoncia infantil</h3><p>Aparatos que guían el crecimiento del maxilar para evitar extracciones.</p><span class="d">6 a 12 meses<small>desde los 6 años</small></span><span class="d r">Desde S/ 120<small>al mes</small></span></div>
+    <div class="tr" role="listitem"><span class="n">05</span><h3>Retenedores</h3><p>Fijos o removibles, hechos sobre tu escáner. Mantienen el resultado.</p><span class="d">Controles anuales<small>incluidos el primer año</small></span><span class="d r">Desde S/ 180<small>el par</small></span></div>
   </div>
-  <div id="archwrap">
-    <canvas id="gl" aria-hidden="true"></canvas>
-  <svg id="arch" viewBox="0 0 360 230" role="img" aria-label="Arcada dental: los dientes se alinean a lo largo del arco de ortodoncia">
-    <path d="M40 200 C40 60 320 60 320 200" fill="none" stroke="#2c4a82" stroke-width="1.4" stroke-dasharray="4 6"/>
-    <g id="teeth" fill="#fff" stroke="#9fb8ee" stroke-width="1.6"></g>
-    <path id="wire" d="M52 205 C52 80 308 80 308 205" fill="none" stroke="#18b890" stroke-width="2.6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-    <g id="dots" fill="#18b890"></g>
-  </svg>
-  </div>
-  <div class="meter" aria-hidden="true"><i id="meter"></i></div>
-</div></section>
-
-<!-- 4. TRATAMIENTOS -->
-<section class="track" id="treat"><div class="stage" id="tratamientos">
-  <div class="head"><h2>Elige el tratamiento según tu caso</h2></div>
-  <div class="strip" id="strip">
-    <article class="tc dk"><span class="n">01</span><h3>Alineadores invisibles</h3><p>Férulas transparentes y removibles, cambiadas cada 7 a 14 días. Se usan 22 horas al día.</p><div class="d">12 a 18 meses<small>casos leves y moderados</small></div></article>
-    <article class="tc"><span class="n">02</span><h3>Brackets estéticos</h3><p>Zafiro o cerámica del color del diente. Resuelven apiñamiento severo y mordidas complejas.</p><div class="d">14 a 24 meses<small>todos los casos</small></div></article>
-    <article class="tc"><span class="n">03</span><h3>Brackets metálicos</h3><p>La opción más económica y más probada. Con ligas de color para adolescentes.</p><div class="d">14 a 24 meses<small>todos los casos</small></div></article>
-    <article class="tc"><span class="n">04</span><h3>Ortodoncia infantil</h3><p>Aparatos que guían el crecimiento del maxilar para evitar extracciones y tratamientos largos después.</p><div class="d">6 a 12 meses<small>desde los 6 años</small></div></article>
-    <article class="tc"><span class="n">05</span><h3>Retenedores</h3><p>Fijos o removibles, hechos sobre tu escáner. Mantienen el resultado cuando termina el tratamiento.</p><div class="d">Controles anuales<small>incluidos el primer año</small></div></article>
-  </div>
+  <p class="note">Precios de ejemplo. Sustitúyelos por los reales antes de publicar.</p>
 </div></section>
 
 <section class="bite"><div class="wrap">
@@ -284,10 +325,9 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
   </div>
 </div></section>
 
-<!-- 5. PROCESO -->
 <section id="proceso"><div class="wrap">
   <h2 class="rv">Cuatro etapas, sin sorpresas</h2>
-  <p class="lead rv" style="color:#a9b9d6;margin-top:14px">Sabrás qué viene en cada visita y cuánto cuesta desde el primer día.</p>
+  <p class="lead rv" style="color:#aeb6dc;margin-top:14px">Sabrás qué viene en cada visita y cuánto cuesta desde el primer día.</p>
   <div class="proc">
     <div class="steps" id="steps">
       <div class="step on"><b>01</b><h3>Diagnóstico</h3><p>Escáner 3D, fotografías y radiografía panorámica digital. Sin moldes incómodos.</p></div>
@@ -339,7 +379,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
     <div class="row2">
       <div class="f"><label for="t">Teléfono</label><input id="t" type="tel" autocomplete="tel" placeholder="999 999 999"><div class="err">Escribe un teléfono de al menos 7 dígitos.</div></div>
       <div class="f"><label for="s">Tratamiento</label>
-        <select id="s"><option value="">Selecciona uno</option><option>Alineadores invisibles</option><option>Brackets estéticos</option><option>Brackets metálicos</option><option>Ortodoncia infantil</option><option>Segunda opinión</option><option>Aún no lo sé</option></select>
+        <select id="s"><option value="">Selecciona uno</option><option>Ortodoncia con brackets</option><option>Alineadores invisibles</option><option>Limpieza dental</option><option>Ortodoncia infantil</option><option>Segunda opinión</option><option>Aún no lo sé</option></select>
         <div class="err">Selecciona un tratamiento.</div></div>
     </div>
     <div class="f"><label for="d">Fecha</label><input id="d" type="date"><div class="err">Elige un día de lunes a sábado.</div></div>
@@ -349,155 +389,232 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
   </form>
 </div></section>
 
-<footer><div class="wrap">© <span id="y"></span> Sonrisa Armónica. Datos de contacto de ejemplo: reemplázalos por los reales.</div></footer>
+<footer><div class="wrap">© <span id="y"></span> Sonrisa Armónica. Datos de contacto, precios y testimonios de ejemplo: reemplázalos por los reales.</div></footer>
+
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const cl=x=>Math.max(0,Math.min(1,x));
+const sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 const ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const lerp=(a,b,t)=>a+(b-a)*t;
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-document.documentElement.classList.add("js");
-if(RM){document.documentElement.classList.add("rm");$$("video").forEach(v=>{v.removeAttribute("autoplay");v.pause();v.controls=true})}
+const root=document.documentElement;
+root.classList.add("js");
+if(RM){root.classList.add("rm","flat");$$("video").forEach(v=>{v.removeAttribute("autoplay");v.pause();v.controls=true})}
 $("#y").textContent=new Date().getFullYear();
+const WA_NUMBER="51999999999"; // número real con código de país, sin +
+$("#waFab").href="https://wa.me/"+WA_NUMBER;
+$$("[data-wa]").forEach(a=>{a.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(a.dataset.wa);a.target="_blank";a.rel="noopener"});
 
-/* ---------- dientes ---------- */
-const NS="http://www.w3.org/2000/svg";
-// x, y, ancho, alto, giro final | desplazamiento x, y y giro iniciales
-const T=[[52,148,22,30,-24,-16,10,30],[64,108,24,32,-16,10,-8,-26],[90,78,26,34,-8,-14,14,22],[122,66,30,38,0,6,-18,-20],[158,62,44,40,0,-6,16,28],[208,66,30,38,0,10,-12,-24],[244,78,26,34,8,14,12,26],[272,108,24,32,16,-8,-10,-22],[286,148,22,30,24,12,12,18]];
-const teeth=T.map(a=>{const r=document.createElementNS(NS,"rect");r.setAttribute("width",a[2]);r.setAttribute("height",a[3]);r.setAttribute("rx",9);$("#teeth").appendChild(r);return r});
-const dots=[[103,97],[137,86],[180,82],[223,86],[257,97]].map(p=>{const c=document.createElementNS(NS,"circle");c.setAttribute("cx",p[0]);c.setAttribute("cy",p[1]);c.setAttribute("r",4);$("#dots").appendChild(c);return c});
-function placeTeeth(ap){
-  T.forEach((a,i)=>{
-    const kk=ease((ap-i*.02)/.62);
-    teeth[i].setAttribute("transform",`translate(${a[0]+a[5]*(1-kk)} ${a[1]+a[6]*(1-kk)}) rotate(${a[4]+a[7]*(1-kk)} ${a[2]/2} ${a[3]/2})`);
-  });
-}
+/* =====================  DENTADURA 3D  ===================== */
+const GL=(function(){
+  if(RM||typeof THREE==="undefined")return null;
+  let ren;try{ren=new THREE.WebGLRenderer({canvas:$("#gl"),antialias:true,alpha:true})}catch(e){return null}
+  ren.setPixelRatio(Math.min(devicePixelRatio,1.75));
+  ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=.95;
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,0,24);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8a5a50,.7));
+  const key=new THREE.DirectionalLight(0xfff1e6,1.25);key.position.set(-6,10,12);scene.add(key);
+  const fill=new THREE.DirectionalLight(0xcfe0ff,.5);fill.position.set(8,-2,8);scene.add(fill);
+  const rim=new THREE.PointLight(0xffffff,.7,60);rim.position.set(0,6,-8);scene.add(rim);
 
+  const mTooth=new THREE.MeshPhysicalMaterial({color:0xfaf6f0,roughness:.36,clearcoat:.6,clearcoatRoughness:.32});
+  const mGum=new THREE.MeshStandardMaterial({color:0xb5463f,roughness:.62});
+  const mMetal=new THREE.MeshStandardMaterial({color:0xd7dbe6,metalness:.85,roughness:.28});
+  const mWire=new THREE.MeshStandardMaterial({color:0xe9ecf4,metalness:.9,roughness:.22});
+  const mShell=new THREE.MeshPhysicalMaterial({color:0xcdeeff,roughness:.05,clearcoat:1,transparent:true,opacity:0,depthWrite:false});
+  const mPlaq=new THREE.MeshStandardMaterial({color:0xe2c36f,roughness:.55});
 
-/* ---------- arcada 3D (Three.js); si no carga, queda la versión SVG ---------- */
-let gl3=null;
-(function(){
-  if(typeof THREE==="undefined"||RM)return;
-  const cv=$("#gl"),wrap=$("#archwrap");
-  let ren;try{ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return}
-  ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=.95;
-  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,1,.1,100);
-  sc.add(new THREE.HemisphereLight(0xc9dcff,0x16264a,.55));
-  const dl=new THREE.DirectionalLight(0xffffff,.95);dl.position.set(3,7,5);sc.add(dl);
-  const rl=new THREE.PointLight(0x18b890,1.6,60);rl.position.set(-6,3,-5);sc.add(rl);
-  const rl2=new THREE.PointLight(0x4a7dff,1.1,60);rl2.position.set(6,2,4);sc.add(rl2);
-  const S=30,PI=Math.PI/180;
-  const mat=new THREE.MeshPhysicalMaterial({color:0xe9eef8,roughness:.32,clearcoat:.8,clearcoatRoughness:.18});
-  const geo=new THREE.SphereGeometry(1,48,32);
-  const meshes=T.map(a=>{
-    const m=new THREE.Mesh(geo,mat);
-    m.scale.set(a[2]/S,.66+(a[3]>35?.1:0),a[3]/S);
-    sc.add(m);return m;
-  });
-  const fin=T.map(a=>new THREE.Vector3((a[0]+a[2]/2-180)/S,0,(a[1]+a[3]/2-110)/S));
-  // encía
-  const gumPts=fin.map(v=>new THREE.Vector3(v.x*1.02,-.55,v.z*1.02));
-  const gum=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(gumPts),80,.62,24,false),
-    new THREE.MeshStandardMaterial({color:0xd8708f,roughness:.55}));
-  sc.add(gum);
-  // arco de ortodoncia
-  const wp=fin.map((v,i)=>{const dir=new THREE.Vector3(v.x,0,v.z-2.6).normalize();return v.clone().addScaledVector(dir,T[i][3]/S*.5+.08).setY(.12)});
-  const wire3=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(wp),160,.055,10,false),
-    new THREE.MeshStandardMaterial({color:0x18b890,emissive:0x0c6b55,metalness:.6,roughness:.25}));
-  sc.add(wire3);
-  const wIdx=wire3.geometry.index.count;
-  function size(){const w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
-  new ResizeObserver(size).observe(wrap);size();
-  gl3=function(ap){
-    T.forEach((a,i)=>{
-      const kk=ease((ap-i*.02)/.62),f=fin[i];
-      meshes[i].position.set(f.x+a[5]*(1-kk)/S*1.6,0,f.z+a[6]*(1-kk)/S*1.6);
-      meshes[i].rotation.y=-(a[4]+a[7]*(1-kk)*1.4)*PI;
+  /* geometría procedural de cada tipo de diente */
+  function toothGeo(type){
+    const g=new THREE.SphereGeometry(1,40,30),p=g.attributes.position;
+    for(let i=0;i<p.count;i++){
+      let x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+      if(type==="inc"){
+        z*=1-.5*sm(-.25,.9,y);
+        if(y>.5)y=.5+(y-.5)*.3;
+        x*=1+.05*sm(.2,.9,y);
+      }else if(type==="can"){
+        const c=Math.max(0,1-(x*x+z*z)*1.7);
+        y+=.2*c*sm(0,.9,y);z*=.85;
+      }else if(type==="pre"){
+        const c=Math.max(0,1-Math.pow((Math.abs(x)-.45)*3,2)-z*z*2);
+        if(y>.55)y=.55+(y-.55)*.4+.26*c;
+      }else{
+        if(y>.58)y=.58+.16*(Math.cos(x*5.5)*Math.cos(z*5.5)*.5+.5);
+        x*=1+.06*sm(-.5,.4,y);
+      }
+      p.setXYZ(i,x,y,z);
+    }
+    g.computeVertexNormals();return g;
+  }
+  const GEO={inc:toothGeo("inc"),can:toothGeo("can"),pre:toothGeo("pre"),mol:toothGeo("mol")};
+  const DEF=[["inc",.46,.98,.34],["inc",.38,.92,.32],["can",.42,.9,.42],["pre",.36,.8,.44],["pre",.36,.76,.46],["mol",.52,.7,.54],["mol",.5,.66,.52]];
+
+  /* posiciones sobre una parábola: la boca se abre hacia -z */
+  const K=.17,pivot=new THREE.Group(),arch=new THREE.Group();
+  pivot.position.set(0,-.6,1.7);pivot.add(arch);
+  const rootG=new THREE.Group();rootG.add(pivot);scene.add(rootG);
+  function xAtArc(s){let x=0,acc=0,dx=.002;while(acc<s&&x<12){const dz=2*K*x*dx;acc+=Math.sqrt(dx*dx+dz*dz);x+=dx}return x}
+  let seed=7;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const teeth=[];
+  [1,-1].forEach(side=>{
+    let s=.02;
+    DEF.forEach((d,i)=>{
+      const w=d[1]*2*.98,sc=s+w/2;s+=w;
+      const x=side*xAtArc(sc),z=-K*x*x,th=Math.atan(2*K*x);
+      const g=new THREE.Group();g.rotation.order="YXZ";
+      const crown=new THREE.Mesh(GEO[d[0]],mTooth);crown.scale.set(d[1],d[2],d[3]);crown.position.y=.55;g.add(crown);
+      const shell=new THREE.Mesh(GEO[d[0]],mShell);shell.scale.set(d[1]*1.1,d[2]*1.08,d[3]*1.12);shell.position.y=.55;shell.visible=false;g.add(shell);
+      const br=new THREE.Mesh(new THREE.BoxGeometry(.34,.28,.12),mMetal);br.position.set(0,.62,d[3]*.93+.05);br.visible=false;g.add(br);
+      const front=Math.max(.35,1-i/5);
+      teeth.push({g,crown,shell,br,d,bx:x,bz:z,th,
+        dt:(rnd()-.5)*.5*front,dn:(rnd()-.35)*.7*front,
+        ry:(rnd()-.5)*1.1*front,rx:(rnd()-.5)*.35*front,rz:(rnd()-.5)*.5*front});
+      arch.add(g);
     });
-    wire3.geometry.setDrawRange(0,Math.floor(wIdx*ease((ap-.25)/.4)/3)*3);
-    const q=ease(ap/.85),az=(1-q)*.9-.1+Math.sin(ap*3.2)*.06,el=(58-q*16)*PI,r=18-q*3;
-    cam.position.set(Math.sin(az)*r*Math.cos(el),Math.sin(el)*r,Math.cos(az)*r*Math.cos(el)+.5);
-    cam.lookAt(0,-.1,.5);
-    ren.render(sc,cam);
+  });
+  teeth.sort((a,b)=>a.bx-b.bx);
+  /* encía */
+  const gp=[];for(let k=0;k<=24;k++){const x=lerp(teeth[0].bx-.5,teeth[13].bx+.5,k/24);gp.push(new THREE.Vector3(x,-.62,-K*x*x))}
+  const gumCurve=new THREE.CatmullRomCurve3(gp);
+  const gum=new THREE.Mesh(new THREE.TubeGeometry(gumCurve,160,.74,28,false),mGum);gum.scale.y=.8;arch.add(gum);
+  [gp[0],gp[24]].forEach(v=>{const c=new THREE.Mesh(new THREE.SphereGeometry(.74,28,20),mGum);c.position.copy(v);c.scale.y=.8;arch.add(c)});
+  /* arco de ortodoncia */
+  const wire=new THREE.Mesh(new THREE.BufferGeometry(),mWire);wire.visible=false;arch.add(wire);
+  const tmp=new THREE.Vector3();
+  function updateWire(amt){
+    const pts=teeth.map(t=>tmp.set(0,.62,t.d[3]*.93+.12).clone().applyQuaternion(t.g.quaternion).add(t.g.position));
+    wire.geometry.dispose();wire.geometry=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),180,.045*amt,6,false);
+  }
+  /* placa */
+  const NB=14*16,blobs=[];
+  teeth.forEach((t,ti)=>{for(let k=0;k<16;k++){
+    let nx=rnd()*2-1,ny=rnd()*1.1-.15,nz=rnd()*2-1;const l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;
+    blobs.push({ti,lp:new THREE.Vector3(nx*t.d[1]*.98,.55+ny*t.d[2]*.98,nz*t.d[3]*.98),r:.07+rnd()*.12,th:rnd()*.85});
+  }});
+  const plaque=new THREE.InstancedMesh(new THREE.SphereGeometry(1,10,8),mPlaq,NB);plaque.visible=false;arch.add(plaque);
+  const dm=new THREE.Object3D(),mm=new THREE.Matrix4();
+  function updatePlaque(amt){
+    blobs.forEach((b,i)=>{
+      const v=cl((amt-b.th)/.15),t=teeth[b.ti];
+      dm.position.copy(b.lp);dm.scale.set(b.r*v,b.r*v*.55,b.r*v);dm.updateMatrix();
+      mm.copy(t.g.matrix).multiply(dm.matrix);plaque.setMatrixAt(i,mm);
+    });
+    plaque.instanceMatrix.needsUpdate=true;
+  }
+  function size(){ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+  size();
+  return{
+    size,
+    draw(s){
+      const c=s.crook;
+      teeth.forEach(t=>{
+        const ct=Math.cos(t.th),st=Math.sin(t.th);
+        t.g.position.set(t.bx+ct*t.dt*c+st*t.dn*c,.05,t.bz-st*t.dt*c+ct*t.dn*c);
+        t.g.rotation.set(t.rx*c,t.th+t.ry*c,t.rz*c);
+        t.g.updateMatrix();
+        t.br.visible=s.brackets>.02;t.br.scale.setScalar(Math.max(.01,s.brackets));
+        t.shell.visible=s.aligner>.02;
+      });
+      mShell.opacity=.32*s.aligner;
+      wire.visible=s.brackets>.02;if(wire.visible)updateWire(s.brackets);
+      plaque.visible=s.plaque>.01;if(plaque.visible)updatePlaque(s.plaque);
+      rootG.position.set(s.px,s.py,s.pz);rootG.rotation.set(s.rx,s.ry,s.rz);rootG.scale.setScalar(s.s);
+      ren.domElement.style.opacity=s.a;
+      if(s.a>.01)ren.render(scene,cam);
+    }
   };
-  document.documentElement.classList.add("gl-on");
 })();
+if(!GL)root.classList.add("flat");
 
-/* progreso 0..1 de una sección alta con contenido fijo */
-const prog=el=>{const b=el.getBoundingClientRect();return cl(-b.top/Math.max(1,b.height-innerHeight))};
-
-const vt=$("#vidtext");
-const hero=$("#hero"),vw=$("#vidwrap"),hc=$("#heroCopy"),nav=$("#nav");
-const stText=$("#stText");
-stText.innerHTML=stText.textContent.split(" ").map(w=>`<span class="w">${w}</span>`).join(" ");
-const words=$$("#statement .w"),stSec=$("#statement");
-const align=$("#align"),caps=$$("#caps div"),meter=$("#meter"),wire=$("#wire");
-const treat=$("#treat"),strip=$("#strip");
-const stepEls=$$(".step");
-
-function setTreatHeight(){
-  if(RM){treat.style.height="auto";return}
-  const dist=Math.max(0,strip.scrollWidth-innerWidth);
-  treat.style.height=(innerHeight+dist*1.15)+"px";
+/* ---------- escenas: fotogramas clave ---------- */
+const PAPER=[246,249,255];
+const PI=Math.PI;
+const mob=()=>innerWidth/innerHeight<.95;
+const base={px:0,py:0,pz:0,rx:0,ry:0,rz:0,s:1.8,crook:0,plaque:0,brackets:0,aligner:0,a:1,bg:[247,195,181]};
+const K=(o)=>Object.assign({},base,o);
+const SC=[
+  {start:K({py:-.2,rx:1.0,s:1.65}),end:K({py:-.2,rx:1.0,s:1.65})},
+  {start:K({py:1.9,rx:.3,ry:-.35,rz:PI,s:1.85,crook:1,brackets:1,bg:[31,65,224]}),end:K({py:1.9,rx:.3,ry:.35,rz:PI,s:1.85,crook:0,brackets:1,bg:[31,65,224]})},
+  {start:K({px:-4.9,py:-.3,rx:.6,ry:.7,s:1.5,crook:1,aligner:1,bg:[14,111,99]}),end:K({px:-4.9,py:-.3,rx:.6,ry:.05,s:1.5,crook:0,aligner:1,bg:[14,111,99]})},
+  {start:K({px:5.0,py:-.2,rx:1.15,ry:0,s:1.45,plaque:1,bg:[220,211,255]}),end:K({px:5.0,py:-.2,rx:1.15,ry:0,s:1.45,plaque:0,bg:[220,211,255]})}
+];
+const EXIT=K({px:5.0,py:-16,rx:1.15,s:1.45,a:0,bg:PAPER});
+function adapt(k){
+  if(!mob())return k;
+  const o=Object.assign({},k);o.px=0;o.py=k.py+3.6;o.s=k.s*.6;return o;
 }
-setTreatHeight();
-addEventListener("resize",()=>{setTreatHeight();req()});
-addEventListener("load",()=>{setTreatHeight();req()});
+function mix(a,b,t){
+  const o={};for(const k in a){o[k]=Array.isArray(a[k])?a[k].map((v,i)=>lerp(v,b[k][i],t)):lerp(a[k],b[k],t)}return o;
+}
+const scs=[$("#hero"),$("#orto"),$("#alin"),$("#limp")];
+let L=[];
+function measure(){const sy=scrollY;L=scs.map(e=>{const b=e.getBoundingClientRect();return{top:b.top+sy,h:b.height}})}
+function stateAt(y){
+  const vh=innerHeight;let i=0;
+  while(i<scs.length&&y>=L[i].top+L[i].h)i++;
+  if(i>=scs.length)return{s:adapt(EXIT),i:scs.length-1,p:1,u:1};
+  const bot=L[i].top+L[i].h,p=cl((y-L[i].top)/Math.max(1,L[i].h-vh));
+  const A=SC[i],nx=i+1<SC.length?SC[i+1].start:EXIT,t0=bot-vh;
+  if(y>=t0){const u=sm(0,1,(y-t0)/vh);return{s:mix(adapt(A.end),adapt(nx),u),i,p:1,u}}
+  return{s:mix(adapt(A.start),adapt(A.end),p),i,p,u:0};
+}
 
+/* ---------- elementos de la página ---------- */
+const nav=$("#nav"),vw=$("#vidwrap"),vt=$("#vidtext"),h0=$("#h0"),wm=$("#wm");
+const bars=$$("[data-bar]"),stSec=$("#statement"),stText=$("#stText");
+stText.innerHTML=stText.textContent.split(" ").map(w=>`<span class="w">${w}</span>`).join(" ");
+const words=$$("#statement .w"),stepEls=$$(".step");
 let tick=false;
 function frame(){
   tick=false;
-  nav.classList.toggle("solid",RM||scrollY>60);
-  if(RM){
-    placeTeeth(1);
-    wire.setAttribute("stroke-dashoffset",0);dots.forEach(d=>d.setAttribute("opacity",1));
-    return;
-  }
-  /* 1. el video se encoge, se redondea y se desvanece; aparece el titular */
-  const p=prog(hero);
-  const k=ease(p/.85);
-  vw.style.transform=`scale(${1-.18*k})`;
+  const y=scrollY;
+  nav.classList.toggle("solid",RM||y>60);
+  if(root.classList.contains("flat"))return;
+  const st=stateAt(y);
+  /* apertura con video */
+  const hp=cl((y-L[0].top)/Math.max(1,L[0].h-innerHeight));
+  const k=ease(hp/.35);
+  vw.style.transform=`scale(${1-.16*k})`;
   vw.style.borderRadius=(46*k)+"px";
-  vw.style.opacity=1-ease((p-.35)/.55);
-  vw.style.pointerEvents=p>.7?"none":"auto";
-  const vtO=1-ease(p/.22);vt.style.opacity=vtO;vt.style.transform=`translateY(${-30*(1-vtO)}px)`;
-  const hcIn=ease((p-.3)/.5);
-  hc.style.opacity=hcIn;
-  hc.style.transform=`translateY(${(1-hcIn)*40}px)`;
-  hc.style.pointerEvents=hcIn>.6?"auto":"none";
-
-  /* 2. texto palabra por palabra */
+  vw.style.opacity=1-ease((hp-.1)/.25);
+  vw.style.pointerEvents=hp>.3?"none":"auto";
+  const vo=1-ease(hp/.08);vt.style.opacity=vo;vt.style.transform=`translateY(${-30*(1-vo)}px)`;
+  const ho=ease((hp-.28)/.12);h0.style.opacity=ho;h0.style.transform=`translateY(${(1-ho)*30}px)`;
+  h0.style.pointerEvents=ho>.5?"auto":"none";
+  /* nombre gigante: sale hacia arriba al pasar a Ortodoncia */
+  const leave=st.i===0?st.u:1;
+  wm.style.opacity=(1-sm(0,.8,leave))*(st.i===0?1:0);
+  wm.style.transform=`translateX(-50%) translateY(${-leave*30}vh)`;
+  /* color de fondo y dentadura */
+  const b=st.s.bg;document.body.style.backgroundColor=`rgb(${b[0]|0},${b[1]|0},${b[2]|0})`;
+  if(GL)GL.draw(st.s);
+  bars.forEach((el,j)=>{el.style.width=((j+1===st.i?st.p:(j+1<st.i?1:0))*100)+"%"});
+  /* frase iluminada */
   const sb=stSec.getBoundingClientRect(),sp=cl((innerHeight*.85-sb.top)/(sb.height+innerHeight*.25));
-  words.forEach((w,i)=>{w.style.opacity=.16+.84*cl(sp*1.25*words.length-i)});
-
-  /* 3. dientes alineándose */
-  const ap=prog(align);
-  if(gl3)gl3(ap);else placeTeeth(ap);
-  wire.setAttribute("stroke-dashoffset",1-ease((ap-.25)/.4));
-  dots.forEach((d,i)=>d.setAttribute("opacity",cl((ap-.55-i*.03)/.06)));
-  meter.style.width=(ap*100)+"%";
-  const ci=ap<.3?0:ap<.7?1:2;
-  caps.forEach((c,i)=>c.classList.toggle("on",i===ci));
-
-  /* 4. tira horizontal */
-  const tp=prog(treat),dist=Math.max(0,strip.scrollWidth-innerWidth);
-  strip.style.transform=`translate3d(${-tp*dist}px,0,0)`;
-
-  /* 5. paso activo del proceso */
+  words.forEach((w,j)=>{w.style.opacity=.16+.84*cl(sp*1.25*words.length-j)});
+  /* paso activo del proceso */
   let best=0,bd=1e9;
-  stepEls.forEach((s,i)=>{const b=s.getBoundingClientRect();const dd=Math.abs(b.top+b.height/2-innerHeight/2);if(dd<bd){bd=dd;best=i}});
-  stepEls.forEach((s,i)=>s.classList.toggle("on",i===best));
+  stepEls.forEach((s,j)=>{const r=s.getBoundingClientRect();const dd=Math.abs(r.top+r.height/2-innerHeight/2);if(dd<bd){bd=dd;best=j}});
+  stepEls.forEach((s,j)=>s.classList.toggle("on",j===best));
 }
 function req(){if(!tick){tick=true;requestAnimationFrame(frame)}}
+function relayout(){measure();if(GL)GL.size();req()}
 addEventListener("scroll",req,{passive:true});
-frame();
+addEventListener("resize",relayout);
+addEventListener("load",relayout);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relayout);
+measure();frame();
 
 /* aparición suave */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
 $$(".rv").forEach(el=>io.observe(el));
 
-/* contadores: el valor final ya está escrito en el HTML */
+/* contadores */
 if(!RM){
   const co=new IntersectionObserver(es=>es.forEach(e=>{
     if(!e.isIntersecting)return;co.unobserve(e.target);
@@ -509,7 +626,6 @@ if(!RM){
 }
 
 /* ---------- reserva ---------- */
-const WA_NUMBER="51999999999"; // número real con código de país, sin +
 const d=$("#d"),today=new Date();
 const iso=x=>new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 d.min=iso(today);
