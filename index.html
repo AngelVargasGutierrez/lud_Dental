@@ -52,7 +52,7 @@ nav.solid{background:rgba(245,241,234,.82);backdrop-filter:saturate(180%) blur(1
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;max-width:1280px}
 .logo{font:700 1.2rem var(--display);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
 .logo svg{width:26px;height:26px}
-.links{display:flex;gap:28px;font-size:.92rem;opacity:.9}
+.links{display:flex;gap:28px;font-size:1rem;opacity:.95}
 .links a:hover{opacity:1}
 nav .btn{padding:9px 18px;font-size:.92rem}
 @media(max-width:760px){.links{display:none}}
@@ -60,12 +60,23 @@ nav .btn{padding:9px 18px;font-size:.92rem}
 /* WhatsApp flotante */
 .wa-fab{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;background:#22c55e;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.4);transition:transform .2s}
 .wa-fab:hover{transform:scale(1.08)}
+.mbar{display:none}
+.btn-ghost{border-color:currentColor;color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:760px){
+  .wa-fab{display:none}
+  nav .btn{display:none}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(245,241,234,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .mbar .btn{min-height:48px;padding:10px 12px}
+  .after{padding-bottom:76px}
+  .pin,.h0{padding-bottom:calc(7vh + 76px)}
+}
 .wa-fab svg{width:30px;height:30px;fill:#fff}
 
 /* 1. apertura: video a pantalla completa que se retira y deja ver la dentadura */
 .track{position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-#hero{height:170vh;z-index:3}
+#hero{height:140vh;z-index:3}
 .film{position:relative;background:#0f1c26}
 .vidwrap{position:absolute;inset:0;background:#0f1c26;transform-origin:50% 50%;will-change:transform,opacity,border-radius;overflow:hidden;z-index:3}
 .vidwrap video{width:100%;height:100%;object-fit:cover;display:block}
@@ -88,14 +99,14 @@ nav .btn{padding:9px 18px;font-size:.92rem}
 .pin .row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
 .big{font:700 clamp(3.4rem,11vw,10rem)/.9 var(--display);letter-spacing:-.045em}
 .side{max-width:370px}
-.side p{margin-bottom:14px}
-.ba{display:flex;align-items:center;gap:12px;font-size:.88rem;font-weight:600;margin:4px 0 22px}
+.side p{margin-bottom:16px;font-size:1.15rem;line-height:1.55}
+.ba{display:flex;align-items:center;gap:12px;font-size:.95rem;font-weight:600;margin:4px 0 22px}
 .ba i{flex:1;height:2px;background:rgba(127,127,160,.35);position:relative;display:block}
 .ba b{position:absolute;left:0;top:0;height:2px;width:0;background:var(--tc)}
 .specs{display:flex;gap:12px 30px;flex-wrap:wrap;margin-bottom:22px}
-.specs dt{font-size:.78rem;opacity:.8}
+.specs dt{font-size:.9rem;opacity:.9}
 .specs dd{font:700 1.2rem var(--display);letter-spacing:-.01em}
-.lnk{font-weight:600;border-bottom:2px solid currentColor;padding-bottom:2px}
+.lnk{display:inline-block;font-weight:600;font-size:1.05rem;border-bottom:2px solid currentColor;padding:10px 0 4px}
 .pin.stack{align-items:flex-start;justify-content:center}
 .pin.stack.r{align-items:flex-end}
 .pin.stack .col{max-width:none;width:min(46vw,640px)}
@@ -123,7 +134,7 @@ nav .btn{padding:9px 18px;font-size:.92rem}
 
 .tt-sec{padding:6vh 0 14vh}
 .tt{margin-top:34px;border-top:2px solid var(--ink)}
-.tr{display:grid;grid-template-columns:44px 1.1fr 1.6fr 150px 150px;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.tr{display:grid;grid-template-columns:44px 1.1fr 1.6fr 140px 130px auto;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
 .tr:hover{background:#fff}
 .tr .n{font:700 .95rem var(--display);color:var(--blue);font-variant-numeric:tabular-nums}
 .tr h3{font-size:1.3rem}
@@ -131,7 +142,8 @@ nav .btn{padding:9px 18px;font-size:.92rem}
 .tr .d{font-weight:600;font-variant-numeric:tabular-nums}
 .tr .d small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
 .tr .d.r{text-align:right}
-@media(max-width:860px){.tr{grid-template-columns:34px 1fr 1fr;row-gap:6px}.tr p{grid-column:2/4}.tr .d.r{text-align:left}}
+.tr .btn{min-height:44px;padding:8px 20px;font-size:.95rem}
+@media(max-width:860px){.tr{grid-template-columns:34px 1fr 1fr;row-gap:6px}.tr p{grid-column:2/4}.tr .d.r{text-align:left}.tr .btn{grid-column:2/4;justify-self:start;margin-top:6px}}
 .note{color:var(--muted);font-size:.82rem;margin-top:22px}
 
 .bite{padding:12vh 0;background:#fff;border-block:1px solid var(--line)}
@@ -150,7 +162,7 @@ nav .btn{padding:9px 18px;font-size:.92rem}
 .step.on{opacity:1}
 .step b{font:700 1rem var(--display);color:var(--mint);font-variant-numeric:tabular-nums}
 .step h3{font-size:clamp(2rem,4vw,3.2rem);margin:8px 0 12px}
-.step p{color:#b8c4cc;max-width:34ch;font-size:1.15rem}
+.step p{color:#c9d3da;max-width:34ch;font-size:1.15rem}
 .phone{position:sticky;top:calc(50vh - 280px);width:min(100%,290px);margin:0 auto;aspect-ratio:9/16;max-height:560px;border-radius:44px;padding:10px;background:#22323f;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
 .phone video{width:100%;height:100%;object-fit:cover;border-radius:34px;display:block;background:#f6f9ff}
 @media(max-width:860px){.proc{grid-template-columns:1fr}.phone{position:relative;top:0;order:-1;width:230px}.step{min-height:34vh}.proc .steps{padding:0}}
@@ -241,6 +253,8 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
 
 <a class="wa-fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.8 1.5 5.6 1.5C23 28.5 28.6 22.900 28.600 16S23 3 16 3zm0 23.300c-1.800 0-3.500-.5-5-1.400l-.4-.2-4.400 1.200 1.200-4.300-.3-.4a10.200 10.200 0 0 1-1.600-5.500C5.500 9.500 10.200 5 16 5s10.500 4.600 10.500 10.300S21.800 26.300 16 26.300zm5.700-7.600c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.600 8.600 0 0 1-4.300-3.700c-.3-.6.300-.5.900-1.600.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100c.2.200 2.100 3.300 5.200 4.500 1.900.8 2.700.9 3.600.7.600-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500-.3-.2-.6-.4z"/></svg></a>
 
+<div class="mbar"><a class="btn btn-primary" href="#cita">Reservar cita</a><a class="btn btn-ghost" id="waBar" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+
 <!-- 1. APERTURA Y ESCENA 0 -->
 <header class="track" id="hero"><div class="stage" id="inicio">
   <div class="h0" id="h0">
@@ -250,7 +264,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
 </div></header>
 
 <!-- 2. ORTODONCIA -->
-<section class="scene w" id="orto" style="height:270vh;--sbg:#1d4e6b"><div class="pin">
+<section class="scene w" id="orto" style="height:210vh;--sbg:#1d4e6b"><div class="pin">
   <div class="row">
     <h2 class="big">Ortodoncia</h2>
     <div class="side">
@@ -263,7 +277,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
 </div></section>
 
 <!-- 3. ALINEADORES -->
-<section class="scene w" id="alin" style="height:270vh;--sbg:#2f6b5e"><div class="pin stack r">
+<section class="scene w" id="alin" style="height:210vh;--sbg:#2f6b5e"><div class="pin stack r">
   <div class="col">
     <h2 class="big">Alineadores</h2>
     <div class="side">
@@ -276,7 +290,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
 </div></section>
 
 <!-- 4. LIMPIEZA -->
-<section class="scene n" id="limp" style="height:250vh;--sbg:#d3dce0"><div class="pin stack">
+<section class="scene n" id="limp" style="height:200vh;--sbg:#d3dce0"><div class="pin stack">
   <div class="col">
     <h2 class="big">Limpieza</h2>
     <div class="side">
@@ -290,7 +304,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
 
 <div class="after">
 
-<section class="film" id="film" style="height:230vh"><div class="stage">
+<section class="film" id="film" style="height:170vh"><div class="stage">
   <div class="vidwrap" id="vidwrap">
     <video id="v1" autoplay muted loop playsinline preload="auto" aria-label="Animación: los dientes se alinean con el arco de ortodoncia"><source src="media/inicio.mp4" type="video/mp4"></video>
     <div class="vidtext" id="vidtext">
@@ -314,11 +328,11 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
   <h2 class="rv">Todos los tratamientos</h2>
   <p class="lead rv" style="margin-top:14px">Duración media que vemos en consulta. El diagnóstico define la definitiva.</p>
   <div class="tt rv" role="list">
-    <div class="tr" role="listitem"><span class="n">01</span><h3>Alineadores invisibles</h3><p>Férulas cambiadas cada 7 a 14 días. Se usan 22 horas al día.</p><span class="d">12 a 18 meses<small>casos leves y moderados</small></span><span class="d r">Desde S/ 220<small>al mes</small></span></div>
-    <div class="tr" role="listitem"><span class="n">02</span><h3>Brackets estéticos</h3><p>Zafiro o cerámica del color del diente. Para apiñamiento severo.</p><span class="d">14 a 24 meses<small>todos los casos</small></span><span class="d r">Desde S/ 190<small>al mes</small></span></div>
-    <div class="tr" role="listitem"><span class="n">03</span><h3>Brackets metálicos</h3><p>La opción más económica y más probada. Con ligas de color.</p><span class="d">14 a 24 meses<small>todos los casos</small></span><span class="d r">Desde S/ 150<small>al mes</small></span></div>
-    <div class="tr" role="listitem"><span class="n">04</span><h3>Ortodoncia infantil</h3><p>Aparatos que guían el crecimiento del maxilar para evitar extracciones.</p><span class="d">6 a 12 meses<small>desde los 6 años</small></span><span class="d r">Desde S/ 120<small>al mes</small></span></div>
-    <div class="tr" role="listitem"><span class="n">05</span><h3>Retenedores</h3><p>Fijos o removibles, hechos sobre tu escáner. Mantienen el resultado.</p><span class="d">Controles anuales<small>incluidos el primer año</small></span><span class="d r">Desde S/ 180<small>el par</small></span></div>
+    <div class="tr" role="listitem"><span class="n">01</span><h3>Alineadores invisibles</h3><p>Férulas cambiadas cada 7 a 14 días. Se usan 22 horas al día.</p><span class="d">12 a 18 meses<small>casos leves y moderados</small></span><span class="d r">Desde S/ 220<small>al mes</small></span><a class="btn btn-ghost pick" data-sel="Alineadores invisibles" href="#cita">Reservar</a></div>
+    <div class="tr" role="listitem"><span class="n">02</span><h3>Brackets estéticos</h3><p>Zafiro o cerámica del color del diente. Para apiñamiento severo.</p><span class="d">14 a 24 meses<small>todos los casos</small></span><span class="d r">Desde S/ 190<small>al mes</small></span><a class="btn btn-ghost pick" data-sel="Ortodoncia con brackets" href="#cita">Reservar</a></div>
+    <div class="tr" role="listitem"><span class="n">03</span><h3>Brackets metálicos</h3><p>La opción más económica y más probada. Con ligas de color.</p><span class="d">14 a 24 meses<small>todos los casos</small></span><span class="d r">Desde S/ 150<small>al mes</small></span><a class="btn btn-ghost pick" data-sel="Ortodoncia con brackets" href="#cita">Reservar</a></div>
+    <div class="tr" role="listitem"><span class="n">04</span><h3>Ortodoncia infantil</h3><p>Aparatos que guían el crecimiento del maxilar para evitar extracciones.</p><span class="d">6 a 12 meses<small>desde los 6 años</small></span><span class="d r">Desde S/ 120<small>al mes</small></span><a class="btn btn-ghost pick" data-sel="Ortodoncia infantil" href="#cita">Reservar</a></div>
+    <div class="tr" role="listitem"><span class="n">05</span><h3>Retenedores</h3><p>Fijos o removibles, hechos sobre tu escáner. Mantienen el resultado.</p><span class="d">Controles anuales<small>incluidos el primer año</small></span><span class="d r">Desde S/ 180<small>el par</small></span><a class="btn btn-ghost pick" data-sel="Aún no lo sé" href="#cita">Consultar</a></div>
   </div>
   <p class="note">Precios de ejemplo. Sustitúyelos por los reales antes de publicar.</p>
 </div></section>
@@ -347,12 +361,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
   </div>
 </div></section>
 
-<section class="nums"><div class="wrap"><div class="row">
-  <div class="rv"><b data-to="3500" data-suf="+">3 500+</b><span>pacientes tratados</span></div>
-  <div class="rv"><b data-to="15">15</b><span>años en ortodoncia</span></div>
-  <div class="rv"><b data-to="4.9" data-dec="1">4,9</b><span>de 5 en valoración</span></div>
-  <div class="rv"><b data-to="820">820</b><span>reseñas verificadas</span></div>
-</div></div></section>
+
 
 <section class="reviews" id="opiniones"><div class="wrap">
   <h2 class="rv">Lo que cuentan nuestros pacientes</h2>
@@ -415,6 +424,7 @@ if(RM){root.classList.add("rm","flat");$$("video").forEach(v=>{v.removeAttribute
 $("#y").textContent=new Date().getFullYear();
 const WA_NUMBER="51999999999"; // número real con código de país, sin +
 $("#waFab").href="https://wa.me/"+WA_NUMBER;
+$("#waBar").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("Hola, quiero consultar por ortodoncia");
 $$("[data-wa]").forEach(a=>{a.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(a.dataset.wa);a.target="_blank";a.rel="noopener"});
 
 /* =====================  DENTADURA 3D  ===================== */
@@ -628,6 +638,8 @@ if(!RM){
   }),{threshold:.6});
   $$("[data-to]").forEach(el=>co.observe(el));
 }
+
+$$(".pick").forEach(b=>b.addEventListener("click",()=>{$("#s").value=b.dataset.sel}));
 
 /* ---------- reserva ---------- */
 const d=$("#d"),today=new Date();
