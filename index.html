@@ -79,7 +79,7 @@ button{font:inherit;color:inherit}
 .sign-text{position:relative;display:block;padding:18px 40px 8px}
 .sign .mini{position:absolute;left:-7%;top:4%;font:400 clamp(1.8rem,5.6vw,4.4rem)/1 var(--display);color:var(--cream);transform:rotate(-7deg);transform-origin:left bottom}
 .sign .big{display:block;font:400 clamp(9rem,31vw,24rem)/.85 var(--display);color:var(--cream);letter-spacing:-.01em;margin-left:clamp(3rem,12vw,9.5rem)}
-.sign .muela{position:absolute;right:-2%;top:-6%;width:clamp(64px,10vw,130px);height:auto;transform:rotate(8deg);transform-origin:50% 100%;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}
+.sign .slot{position:absolute;right:-2%;top:-6%;width:clamp(64px,10vw,130px);aspect-ratio:100/140}
 .tag{font:400 clamp(1.9rem,4.8vw,3.4rem)/1.05 var(--display);color:var(--sand);-webkit-text-stroke:.07em #8e2b1d;paint-order:stroke fill;text-shadow:0 .06em 0 #8e2b1d,0 .14em .35em rgba(0,0,0,.45);opacity:0;margin-top:4px}
 .ribbon{display:inline-block;margin-top:14px;padding:9px 26px;background:var(--coral);color:var(--cream);font:400 clamp(1.05rem,2.5vw,1.5rem)/1.1 var(--display);transform:rotate(-3deg);box-shadow:0 8px 0 rgba(0,0,0,.25),0 14px 24px -8px rgba(0,0,0,.5);clip-path:polygon(0 0,100% 0,97% 50%,100% 100%,0 100%,3% 50%);opacity:0}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px;opacity:0}
@@ -175,13 +175,19 @@ input:focus,select:focus{outline:0;border-color:var(--coral);box-shadow:0 0 0 4p
 .maptap{position:absolute;left:0;right:0;bottom:0;min-height:52px;border:0;background:var(--coral);color:#fff;font:700 1.02rem var(--display);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
 .maptap svg{width:20px;height:20px}
 .map.live .maptap{display:none}
-.perch{position:absolute;right:30px;top:-72px;width:84px;z-index:2;animation:peek 3.4s ease-in-out infinite;transform-origin:50% 100%}
 .foot{position:relative;margin-top:44px;text-align:center;color:rgba(255,255,255,.75);font-size:.86rem}
 
 /* mascota y barra de consulta */
 .muela{display:block}
-.peeker{position:fixed;right:-4px;top:40%;width:74px;z-index:30;pointer-events:none;transform-origin:100% 80%;animation:peekTilt 3.6s ease-in-out infinite;transition:opacity .4s,transform .5s}
-.peeker.hide{opacity:0;transform:translateX(90px)}
+.pet{position:fixed;left:0;top:0;width:100px;height:140px;z-index:55;pointer-events:none;opacity:0;transition:opacity .5s;will-change:transform}
+.pet.show{opacity:1}
+.pet .in{width:100%;height:100%}
+.pet svg{width:100%;height:100%;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35));transform-origin:50% 100%}
+.pet.away svg{animation:peekTilt 3.6s ease-in-out infinite}
+.pet .in.hop{animation:hop 650ms cubic-bezier(.3,1.4,.5,1)}
+.reset{position:fixed;left:14px;top:14px;z-index:70;min-height:44px;padding:8px 18px;border-radius:99px;border:0;background:var(--cream);color:var(--ink);font:700 .9rem var(--body);cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.6);opacity:0;transform:translateY(-14px);pointer-events:none;transition:opacity .3s,transform .3s}
+.reset.on{opacity:1;transform:none;pointer-events:auto}
+.reset:hover{background:var(--sand)}
 .cart{position:fixed;left:50%;bottom:16px;z-index:60;width:min(540px,calc(100% - 24px));display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 22px;border-radius:99px;background:var(--ink);color:#fff;font:700 .98rem var(--body);box-shadow:0 18px 40px -10px rgba(0,0,0,.6);transform:translateX(-50%)}
 .cart.on{display:flex;animation:cartin .5s cubic-bezier(.2,1.4,.4,1) both}
 .cart .n.bump{animation:bump .4s}
@@ -201,6 +207,7 @@ input:focus,select:focus{outline:0;border-color:var(--coral);box-shadow:0 0 0 4p
 @keyframes peekTilt{0%,100%{transform:rotate(-4deg) translateX(0)}50%{transform:rotate(5deg) translateX(-6px)}}
 @keyframes peek{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg) translateY(-4px)}}
 @keyframes cartin{from{opacity:0;transform:translate(-50%,40px) scale(.9)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes hop{0%{transform:translateY(0)}35%{transform:translateY(-70px) rotate(-12deg)}70%{transform:translateY(0) scaleY(.86)}100%{transform:none}}
 @keyframes bump{40%{transform:scale(1.5)}}
 .go .sign{animation:slam 1300ms cubic-bezier(.2,.8,.25,1) forwards}
 .go .sign.set{animation:breathe 5s ease-in-out infinite;opacity:1}
@@ -213,22 +220,20 @@ input:focus,select:focus{outline:0;border-color:var(--coral);box-shadow:0 0 0 4p
 /* adaptación */
 @media(max-width:900px){
   .lgrid{grid-template-columns:1fr}
-  .perch{right:16px;top:-62px;width:70px}
-}
+  }
 @media(max-width:640px){
   .top{gap:12px;font-size:.78rem}
   .row{grid-template-columns:minmax(0,1fr) auto;row-gap:10px}
   .row .pick{grid-column:1/3;justify-self:stretch}
   .r2{grid-template-columns:1fr}
   .sign-text{padding:18px 12px 6px}
-  .peeker{width:56px}
   .mhead{gap:8px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .sign,.tag,.ribbon,.cta,.title{opacity:1!important}
-  .peeker{display:none}
+  .reset{transition:none}
 }
 </style>
 </head>
@@ -273,8 +278,9 @@ input:focus,select:focus{outline:0;border-color:var(--coral);box-shadow:0 0 0 4p
   </defs>
 </svg>
 
-<!-- mascota que acompaña -->
-<div class="peeker" id="peeker" aria-hidden="true"><svg class="muela" viewBox="0 0 100 140"><use href="#muela"/></svg></div>
+<!-- mascota que sale del letrero, sigue la barra de scroll y va donde haces clic -->
+<div class="pet" id="pet" aria-hidden="true"><div class="in"><svg class="muela" viewBox="0 0 100 140"><use href="#muela"/></svg></div></div>
+<button class="reset" id="reset" type="button">&#8634; Reiniciar mascota</button>
 
 <!-- 1. PORTADA -->
 <header class="hero wall" id="inicio">
@@ -282,7 +288,7 @@ input:focus,select:focus{outline:0;border-color:var(--coral);box-shadow:0 0 0 4p
   <div class="hero-in">
     <h1 class="sign" id="sign" aria-label="Lud, ortodoncia">
       <span class="sign-text puff xl" aria-hidden="true"><span class="mini">Ortodoncia</span><span class="big">Lud</span></span>
-      <svg class="muela" viewBox="0 0 100 140" aria-hidden="true"><use href="#muela"/></svg>
+      <span class="slot" id="petSlot" aria-hidden="true"></span>
     </h1>
     <p class="tag">Ortodoncia en Tacna</p>
     <p class="ribbon">con el precio claro desde la primera visita</p>
@@ -330,7 +336,6 @@ input:focus,select:focus{outline:0;border-color:var(--coral);box-shadow:0 0 0 4p
       </div>
     </div>
     <div class="mapw">
-      <svg class="muela perch" viewBox="0 0 100 140" aria-hidden="true"><use href="#muela"/></svg>
       <h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg>Encuéntranos aquí</h3>
       <div class="map" id="map"><iframe title="Mapa de la clínica en Tacna" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="https://www.google.com/maps?q=Dr.%20Lud.Dental%2C%20Av.%20San%20Mart%C3%ADn%20410%2C%20Tacna%2C%20Peru&amp;output=embed"></iframe>
         <button class="maptap" id="mapBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5l5 1a2 2 0 0 1 1.700 2.200L19 19a3 3 0 0 1-3 2h-4a3 3 0 0 1-2.400-1.200L5 15"/></svg>Toca aquí para ver el mapa</button></div>
@@ -440,7 +445,6 @@ function selTab(i,focus){
 }
 
 /* ---------- barra de consulta ---------- */
-var heroVis=true,locVis=false;
 const cart=$("#cart"),cartN=$("#cartN"),cartW=$("#cartW"),cartTag=$("#cartTag");
 function saved(){try{return JSON.parse(localStorage.getItem("lud_sel")||"{}")}catch(e){return{}}}
 function persist(){try{localStorage.setItem("lud_sel",JSON.stringify(SEL))}catch(e){}}
@@ -453,7 +457,6 @@ function paint(){
   const n=Object.keys(SEL).length;
   cart.classList.toggle("on",n>0);
   cartN.textContent=n;cartW.textContent=n===1?"tratamiento":"tratamientos";
-  syncPeeker();
 }
 function bumpCart(name){
   cartN.classList.remove("bump");void cartN.offsetWidth;cartN.classList.add("bump");
@@ -476,12 +479,13 @@ cart.querySelector("#cartGo").addEventListener("click",()=>{
 
 /* ---------- animación de entrada ---------- */
 const hero=$("#inicio"),sign=$("#sign");
+function showPet(){petOn=true;pet.classList.add("show")}
 function intro(){
   document.body.classList.add("go");
-  if(RM){sign.classList.add("set");return}
+  if(RM){sign.classList.add("set");showPet();return}
   setTimeout(()=>{hero.classList.add("quake")},760);
   setTimeout(()=>{hero.classList.remove("quake")},1250);
-  sign.addEventListener("animationend",e=>{if(e.animationName==="slam")sign.classList.add("set")});
+  sign.addEventListener("animationend",e=>{if(e.animationName==="slam"){sign.classList.add("set");setTimeout(showPet,200)}});
 }
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(intro));
 
@@ -491,11 +495,47 @@ const lt=$("#lTitle");lt.style.opacity=0;
 new IntersectionObserver((es,io)=>es.forEach(e=>{if(e.isIntersecting){lt.style.animation="pop 700ms cubic-bezier(.2,1.5,.4,1) forwards";io.unobserve(e.target)}}),{threshold:.4}).observe(lt);
 if(RM){$("#tTitle").style.opacity=1;lt.style.opacity=1;lt.style.animation="none"}
 
-/* mascota lateral: se asoma entre la portada y la ubicación */
-function syncPeeker(){$("#peeker").classList.toggle("hide",heroVis||locVis||cart.classList.contains("on"))}
-new IntersectionObserver(es=>es.forEach(e=>{if(e.target===hero)heroVis=e.intersectionRatio>.35;else locVis=e.intersectionRatio>.2;syncPeeker()}),{threshold:[0,.2,.35,.6]}).observe(hero);
-new IntersectionObserver(es=>es.forEach(e=>{locVis=e.intersectionRatio>.2;syncPeeker()}),{threshold:[0,.2,.5]}).observe($("#ubicacion"));
-syncPeeker();
+/* mascota: sale del letrero, viaja por la barra de scroll y salta donde haces clic */
+const pet=$("#pet"),slot=$("#petSlot"),resetB=$("#reset"),petIn=pet.querySelector(".in");
+const mapEl=$("#map");let wasMap=false,mode="home",px=null,py=null,ps=1,pr=8,fx=0,fy=0,petOn=false;
+function target(){
+  const vw=document.documentElement.clientWidth,vh=innerHeight;
+  if(mode==="home"){const r=slot.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,s:r.width/100,r:8}}
+  if(mode==="rail"){const mx=document.documentElement.scrollHeight-vh,p=mx>0?scrollY/mx:0;return{x:vw-38,y:60+p*(vh-150),s:.55,r:0}}
+  if(mode==="map"){const r=mapEl.getBoundingClientRect();return{x:r.right-64,y:r.top-6,s:.8,r:-4}}
+  return{x:fx,y:fy-24,s:.62,r:0};
+}
+function tick(){
+  if(petOn){
+    const t=target();
+    if(px===null){px=t.x;py=t.y;ps=t.s;pr=t.r}
+    const d=Math.hypot(t.x-px,t.y-py),k=RM||(mode==="home"&&d<40)?1:.085;
+    const lean=(!RM&&mode!=="home"&&d>30)?Math.max(-28,Math.min(28,(t.x-px)*.06)):0;
+    px+=(t.x-px)*k;py+=(t.y-py)*k;ps+=(t.s-ps)*k;pr+=(t.r+lean-pr)*k;
+    pet.style.transform="translate("+(px-50)+"px,"+(py-70)+"px) rotate("+pr+"deg) scale("+ps+")";
+  }
+  requestAnimationFrame(tick);
+}
+function setMode(m){mode=m;pet.classList.toggle("away",m!=="home");resetB.classList.toggle("on",m!=="home")}
+function hop(){petIn.classList.remove("hop");void petIn.offsetWidth;petIn.classList.add("hop")}
+function onScr(){
+  if(mode==="home"&&scrollY>60){setMode("rail");hop()}
+  else if(mode==="rail"&&scrollY<=60)setMode("home");
+  const r=mapEl.getBoundingClientRect(),atMap=r.top<innerHeight*.7&&r.bottom>60;
+  if(atMap&&!wasMap&&(mode==="rail"||mode==="free")){wasMap=true;setMode("map");hop()}
+  else if(!atMap&&wasMap){wasMap=false;if(mode==="map"){setMode("rail");hop()}}
+}
+addEventListener("scroll",onScr,{passive:true});
+document.addEventListener("click",e=>{
+  if(mode==="home"||e.target.closest("#reset"))return;
+  fx=e.clientX;fy=e.clientY;setMode("free");
+  hop();
+});
+resetB.addEventListener("click",()=>{
+  setMode(scrollY>60?"rail":"home");
+  scrollTo({top:0,behavior:RM?"auto":"smooth"});
+});
+requestAnimationFrame(tick);
 
 /* dibujos de fondo con parallax suave */
 const dd=$$("#doodles i");let tk=false;
