@@ -117,12 +117,20 @@ button{font:inherit;color:inherit}
 .doodles i{position:absolute;display:block;pointer-events:none;color:#f0b9a4;opacity:.5;will-change:transform}
 .doodles svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 
-/* 3. reserva */
-.book{padding:clamp(56px,8vw,96px) 0;background:var(--cream);border-top:1px solid var(--line)}
-.bgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:start}
-.btitle{font:400 clamp(2.6rem,6vw,4.4rem)/1 var(--display);color:var(--coral)}
-.book p.lead{margin-top:14px;color:var(--muted);max-width:40ch;font-weight:500}
-form{background:#fff;border-radius:26px;padding:clamp(20px,4vw,32px);box-shadow:0 22px 50px -30px rgba(120,60,40,.6)}
+/* 3. ventana de reserva */
+.book{border:0;padding:0;background:transparent;margin:auto;width:min(520px,calc(100% - 20px));max-height:calc(100dvh - 20px);overflow:visible;color:var(--ink)}
+.book::backdrop{background:rgba(10,24,34,.7);backdrop-filter:blur(3px)}
+.book[open]{animation:pop 480ms cubic-bezier(.2,1.4,.4,1) both}
+.book[open]::backdrop{animation:fadeup .3s ease both}
+.bcard{position:relative;background:var(--cream);border-radius:28px;padding:clamp(22px,4vw,34px) clamp(18px,4vw,32px) 24px;max-height:calc(100dvh - 20px);overflow:auto;box-shadow:0 30px 70px -20px rgba(0,0,0,.7)}
+.bx{position:absolute;right:14px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font:400 1.8rem/1 var(--body);cursor:pointer;color:var(--ink);box-shadow:0 4px 10px -4px rgba(0,0,0,.3)}
+.bx:hover{background:var(--sand)}
+.bmu{position:absolute;right:64px;top:-50px;z-index:2;width:62px;animation:peek 3.4s ease-in-out infinite;transform-origin:50% 100%}
+.btitle{font:400 clamp(2rem,6vw,2.8rem)/1 var(--display);color:var(--coral);padding-right:48px}
+.lead{margin:8px 0 12px;color:var(--muted);font-weight:500;font-size:.98rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips span{padding:3px 12px;border-radius:99px;background:#ffdcc9;color:var(--coral-deep);font:700 .8rem var(--body)}
+form{background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 30px -22px rgba(120,60,40,.6)}
 label,.lab{display:block;font:700 .92rem var(--body);margin-bottom:6px}
 .f{margin-bottom:16px}
 input,select{width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;font:inherit;background:#fffdfa;color:var(--ink);transition:border-color .2s}
@@ -204,7 +212,7 @@ input:focus,select:focus{outline:0;border-color:var(--coral);box-shadow:0 0 0 4p
 
 /* adaptación */
 @media(max-width:900px){
-  .bgrid,.lgrid{grid-template-columns:1fr}
+  .lgrid{grid-template-columns:1fr}
   .perch{right:16px;top:-62px;width:70px}
 }
 @media(max-width:640px){
@@ -305,29 +313,6 @@ input:focus,select:focus{outline:0;border-color:var(--coral);box-shadow:0 0 0 4p
   </div>
 </section>
 
-<!-- 3. RESERVA -->
-<section class="book" id="cita">
-  <div class="wrap bgrid">
-    <div>
-      <h2 class="btitle">Reserva tu cita</h2>
-      <p class="lead">Elige día y hora. Te confirmamos por WhatsApp en menos de una hora dentro del horario de atención. La primera consulta no tiene costo.</p>
-    </div>
-    <form id="f" novalidate>
-      <div class="f"><label for="n">Nombre completo</label><input id="n" autocomplete="name" placeholder="María Pérez"><div class="err">Escribe tu nombre completo.</div></div>
-      <div class="r2">
-        <div class="f"><label for="t">Teléfono</label><input id="t" type="tel" autocomplete="tel" placeholder="999 999 999"><div class="err">Escribe un teléfono de al menos 7 dígitos.</div></div>
-        <div class="f"><label for="s">Tratamiento</label>
-          <select id="s"><option value="">Selecciona uno</option><option>Brackets metálicos</option><option>Brackets estéticos</option><option>Alineadores invisibles</option><option>Limpieza dental</option><option>Ortodoncia infantil</option><option>Retenedores</option><option>Primera consulta</option></select>
-          <div class="err">Selecciona un tratamiento.</div></div>
-      </div>
-      <div class="f"><label for="d">Fecha</label><input id="d" type="date"><div class="err">Elige un día de lunes a sábado.</div></div>
-      <div class="f"><span class="lab">Hora</span><div class="slots" id="slots" role="group" aria-label="Horas disponibles"></div><div class="err">Elige una hora.</div></div>
-      <button class="btn wa" style="width:100%" type="submit">Enviar solicitud por WhatsApp</button>
-      <div class="ok" id="ok" role="status">Se abrió WhatsApp con los datos de tu cita. Si no se abrió, <a id="wa" target="_blank" rel="noopener">ábrelo aquí</a>.</div>
-    </form>
-  </div>
-</section>
-
 <!-- 4. UBICACIÓN -->
 <section class="loc wall" id="ubicacion">
   <div class="wrap lgrid">
@@ -354,6 +339,30 @@ input:focus,select:focus{outline:0;border-color:var(--coral);box-shadow:0 0 0 4p
   <p class="foot">© <span id="y"></span> Lud · Sitio de demostración: datos de contacto y precios de ejemplo.</p>
 </section>
 </main>
+
+<!-- ventana de reserva -->
+<dialog class="book" id="cita" aria-labelledby="bT">
+  <svg class="muela bmu" viewBox="0 0 100 140" aria-hidden="true"><use href="#muela"/></svg>
+  <div class="bcard">
+    <button class="bx" id="bClose" type="button" aria-label="Cerrar">&times;</button>
+    <h2 class="btitle" id="bT">Reserva tu cita</h2>
+    <p class="lead">Elige día y hora. Te confirmamos por WhatsApp. La primera consulta no tiene costo.</p>
+    <div class="chips" id="chips"></div>
+    <form id="f" novalidate>
+      <div class="f"><label for="n">Nombre completo</label><input id="n" autocomplete="name" placeholder="María Pérez"><div class="err">Escribe tu nombre completo.</div></div>
+      <div class="r2">
+        <div class="f"><label for="t">Teléfono</label><input id="t" type="tel" autocomplete="tel" placeholder="999 999 999"><div class="err">Escribe un teléfono de al menos 7 dígitos.</div></div>
+        <div class="f"><label for="s">Tratamiento</label>
+          <select id="s"><option value="">Selecciona uno</option><option>Brackets metálicos</option><option>Brackets estéticos</option><option>Alineadores invisibles</option><option>Limpieza dental</option><option>Ortodoncia infantil</option><option>Retenedores</option><option>Primera consulta</option></select>
+          <div class="err">Selecciona un tratamiento.</div></div>
+      </div>
+      <div class="f"><label for="d">Fecha</label><input id="d" type="date"><div class="err">Elige un día de lunes a sábado.</div></div>
+      <div class="f"><span class="lab">Hora</span><div class="slots" id="slots" role="group" aria-label="Horas disponibles"></div><div class="err">Elige una hora.</div></div>
+      <button class="btn wa" style="width:100%" type="submit">Enviar solicitud por WhatsApp</button>
+      <div class="ok" id="ok" role="status">Se abrió WhatsApp con los datos de tu cita. Si no se abrió, <a id="wa" target="_blank" rel="noopener">ábrelo aquí</a>.</div>
+    </form>
+  </div>
+</dialog>
 
 <!-- barra de consulta -->
 <div class="cart" id="cart" role="region" aria-label="Tratamientos elegidos">
@@ -462,7 +471,7 @@ cart.querySelector("#cartGo").addEventListener("click",()=>{
   const list=Object.values(SEL);
   const sel=$("#s");
   if(list.length){const m=[...sel.options].find(o=>o.text===list[0]);if(m)sel.value=m.value}
-  $("#cita").scrollIntoView({behavior:RM?"auto":"smooth"});
+  openBook();
 });
 
 /* ---------- animación de entrada ---------- */
@@ -508,7 +517,19 @@ $("#mapBtn").addEventListener("click",()=>{
   const f=$("#map iframe");f.src=f.dataset.src;$("#map").classList.add("live");
 });
 
-/* ---------- reserva ---------- */
+/* ---------- reserva (ventana) ---------- */
+const dlg=$("#cita");
+function openBook(){
+  const list=Object.values(SEL),sel=$("#s");
+  $("#chips").innerHTML=list.map(x=>"<span>"+x+"</span>").join("");
+  if(list.length){let m=[...sel.options].find(o=>o.text===list[0]);if(!m){m=new Option(list[0],list[0]);sel.add(m,1)}sel.value=m.value}
+  $("#ok").style.display="none";
+  if(!dlg.open)dlg.showModal();
+}
+$$('a[href="#cita"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();openBook()}));
+$("#bClose").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+
 const d=$("#d"),today=new Date();
 const iso=x=>new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 d.min=iso(today);
