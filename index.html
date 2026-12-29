@@ -107,6 +107,11 @@ button{font:inherit;color:inherit}
 .price{font:700 1.15rem var(--mono);color:var(--coral-deep);text-align:right;white-space:nowrap}
 .price small{display:block;font:500 .74rem var(--body);color:var(--muted)}
 .pick{position:relative;min-height:44px;min-width:112px;padding:8px 18px;border-radius:99px;border:0;background:var(--ink);color:#fff;font:700 .95rem var(--body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,transform .15s}
+.act{min-width:112px;display:flex;justify-content:flex-end}
+.step{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-width:122px;min-height:44px;padding:4px;border-radius:99px;background:var(--coral);color:#fff;box-shadow:0 6px 0 -2px var(--coral-deep)}
+.step button{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font:700 1.35rem/1 var(--body);cursor:pointer;transition:background .15s,transform .15s}
+.step button:hover{background:rgba(255,255,255,.4);transform:scale(1.08)}
+.step b{font:700 1.1rem var(--mono);min-width:1.2ch;text-align:center}
 .pick:hover{transform:translateY(-2px)}
 .pick svg{width:18px;height:18px}
 .pick[aria-pressed=true]{background:var(--green)}
@@ -185,13 +190,9 @@ input:focus,select:focus{outline:0;border-color:var(--coral);box-shadow:0 0 0 4p
 .pet svg{width:100%;height:100%;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35));transform-origin:50% 100%}
 .pet.away svg{animation:peekTilt 3.6s ease-in-out infinite}
 .pet .in.hop{animation:hop 650ms cubic-bezier(.3,1.4,.5,1)}
-.reset{position:fixed;left:14px;top:14px;z-index:70;min-height:44px;padding:8px 18px;border-radius:99px;border:0;background:var(--cream);color:var(--ink);font:700 .9rem var(--body);cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.6);opacity:0;transform:translateY(-14px);pointer-events:none;transition:opacity .3s,transform .3s}
-.reset.on{opacity:1;transform:none;pointer-events:auto}
-.reset:hover{background:var(--sand)}
 .cart{position:fixed;left:50%;bottom:16px;z-index:60;width:min(540px,calc(100% - 24px));display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 22px;border-radius:99px;background:var(--ink);color:#fff;font:700 .98rem var(--body);box-shadow:0 18px 40px -10px rgba(0,0,0,.6);transform:translateX(-50%)}
 .cart.on{display:flex;animation:cartin .5s cubic-bezier(.2,1.4,.4,1) both}
 .cart .n.bump{animation:bump .4s}
-.cart .pet{position:absolute;left:34px;top:-62px;width:58px;pointer-events:none;animation:peekTilt 3.6s ease-in-out infinite;transform-origin:50% 100%}
 .cart .tagname{position:absolute;left:8px;top:-76px;max-width:60%;padding:3px 12px;border-radius:99px;background:#fff;color:var(--ink);border:2px solid var(--coral);font:700 .74rem var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:pop 500ms cubic-bezier(.2,1.5,.4,1) both;display:none}
 
 /* animaciones */
@@ -224,7 +225,8 @@ input:focus,select:focus{outline:0;border-color:var(--coral);box-shadow:0 0 0 4p
 @media(max-width:640px){
   .top{gap:12px;font-size:.78rem}
   .row{grid-template-columns:minmax(0,1fr) auto;row-gap:10px}
-  .row .pick{grid-column:1/3;justify-self:stretch}
+  .row .act{grid-column:1/3}
+  .act .pick,.act .step{width:100%}
   .r2{grid-template-columns:1fr}
   .sign-text{padding:18px 12px 6px}
   .mhead{gap:8px}
@@ -233,7 +235,6 @@ input:focus,select:focus{outline:0;border-color:var(--coral);box-shadow:0 0 0 4p
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .sign,.tag,.ribbon,.cta,.title{opacity:1!important}
-  .reset{transition:none}
 }
 </style>
 </head>
@@ -280,7 +281,6 @@ input:focus,select:focus{outline:0;border-color:var(--coral);box-shadow:0 0 0 4p
 
 <!-- mascota que sale del letrero, sigue la barra de scroll y va donde haces clic -->
 <div class="pet" id="pet" aria-hidden="true"><div class="in"><svg class="muela" viewBox="0 0 100 140"><use href="#muela"/></svg></div></div>
-<button class="reset" id="reset" type="button">&#8634; Reiniciar mascota</button>
 
 <!-- 1. PORTADA -->
 <header class="hero wall" id="inicio">
@@ -371,7 +371,6 @@ input:focus,select:focus{outline:0;border-color:var(--coral);box-shadow:0 0 0 4p
 
 <!-- barra de consulta -->
 <div class="cart" id="cart" role="region" aria-label="Tratamientos elegidos">
-  <svg class="muela pet" viewBox="0 0 100 140" aria-hidden="true"><use href="#muela"/></svg>
   <span class="tagname" id="cartTag"></span>
   <span><span class="n" id="cartN">1</span> <span id="cartW">tratamiento</span></span>
   <button class="btn sand" id="cartGo" type="button">Reservar consulta</button>
@@ -427,7 +426,7 @@ MENU.forEach((m,i)=>{
       '<div class="row'+(it.free?" free":"")+'">'+
         '<div>'+(it.b?'<span class="badge">'+it.b+'</span>':"")+'<h4>'+it.n+'</h4><p>'+it.d+'</p></div>'+
         '<div class="price">'+it.p+(it.u?'<small>'+it.u+'</small>':"")+'</div>'+
-        '<button class="pick" type="button" data-id="'+it.id+'" data-n="'+it.n+'" aria-pressed="false">'+PLUS+'<span>Elegir</span>'+(first?HAND:"")+'</button>'+
+        '<div class="act" data-id="'+it.id+'" data-n="'+it.n+'"></div>'+
       '</div>').join("");
     first=false;
     pn.appendChild(c);
@@ -448,13 +447,14 @@ function selTab(i,focus){
 const cart=$("#cart"),cartN=$("#cartN"),cartW=$("#cartW"),cartTag=$("#cartTag");
 try{localStorage.removeItem("lud_sel")}catch(e){}
 const PRICE={};MENU.forEach(m=>m.groups.forEach(g=>g.items.forEach(it=>PRICE[it.id]=it.p+(it.u?" "+it.u:""))));
+const FIRST=MENU[0].groups[0].items[0].id;
+const total=()=>Object.values(SEL).reduce((t,x)=>t+x.q,0);
 function paint(){
-  $$(".pick").forEach(b=>{
-    const on=!!SEL[b.dataset.id];
-    b.setAttribute("aria-pressed",on);
-    b.innerHTML=(on?CHECK:PLUS)+"<span>"+(on?"Elegido":"Elegir")+"</span>"+(on||b.dataset.hand==="0"?"":(b.dataset.id===MENU[0].groups[0].items[0].id?HAND:""));
+  $$(".act").forEach(a=>{
+    const id=a.dataset.id,q=SEL[id]?SEL[id].q:0;
+    a.innerHTML=q?'<div class="step"><button type="button" data-act="dec" aria-label="Quitar uno">&minus;</button><b aria-live="polite">'+q+'</b><button type="button" data-act="inc" aria-label="Agregar uno">+</button></div>':'<button class="pick" type="button" data-act="add">'+PLUS+'<span>Elegir</span>'+(id===FIRST?HAND:"")+'</button>';
   });
-  const n=Object.keys(SEL).length;
+  const n=total();
   cart.classList.toggle("on",n>0);
   cartN.textContent=n;cartW.textContent=n===1?"tratamiento":"tratamientos";
 }
@@ -463,18 +463,16 @@ function bumpCart(name){
   if(name){cartTag.textContent=name;cartTag.style.display="block";clearTimeout(bumpCart.t);bumpCart.t=setTimeout(()=>cartTag.style.display="none",2200)}
 }
 panels.addEventListener("click",e=>{
-  const b=e.target.closest(".pick");if(!b)return;
-  const id=b.dataset.id;
-  if(SEL[id]){delete SEL[id]}else{SEL[id]=b.dataset.n}
-  paint();bumpCart(SEL[id]);
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const a=b.closest(".act"),id=a.dataset.id,act=b.dataset.act;
+  if(act==="add")SEL[id]={n:a.dataset.n,q:1};
+  else if(act==="inc")SEL[id].q=Math.min(9,SEL[id].q+1);
+  else{SEL[id].q--;if(SEL[id].q<=0)delete SEL[id]}
+  paint();
+  if(act!=="dec"){bumpCart(SEL[id].n);jumpPet(a)}
 });
 paint();
-cart.querySelector("#cartGo").addEventListener("click",()=>{
-  const list=Object.values(SEL);
-  const sel=$("#s");
-  if(list.length){const m=[...sel.options].find(o=>o.text===list[0]);if(m)sel.value=m.value}
-  openBook();
-});
+cart.querySelector("#cartGo").addEventListener("click",()=>openBook());
 
 /* ---------- animación de entrada ---------- */
 const hero=$("#inicio"),sign=$("#sign");
@@ -494,46 +492,46 @@ const lt=$("#lTitle");lt.style.opacity=0;
 new IntersectionObserver((es,io)=>es.forEach(e=>{if(e.isIntersecting){lt.style.animation="pop 700ms cubic-bezier(.2,1.5,.4,1) forwards";io.unobserve(e.target)}}),{threshold:.4}).observe(lt);
 if(RM){$("#tTitle").style.opacity=1;lt.style.opacity=1;lt.style.animation="none"}
 
-/* mascota: sale del letrero, viaja por la barra de scroll y salta donde haces clic */
-const pet=$("#pet"),slot=$("#petSlot"),resetB=$("#reset"),petIn=pet.querySelector(".in");
-const mapEl=$("#map");let wasMap=false,mode="home",px=null,py=null,ps=1,pr=8,fx=0,fy=0,petOn=false;
-function target(){
-  const vw=document.documentElement.clientWidth,vh=innerHeight;
-  if(mode==="home"){const r=slot.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,s:r.width/100,r:8}}
-  if(mode==="rail"){const mx=document.documentElement.scrollHeight-vh,p=mx>0?scrollY/mx:0;return{x:vw-38,y:60+p*(vh-150),s:.55,r:0}}
-  if(mode==="map"){const r=mapEl.getBoundingClientRect();return{x:r.right-64,y:r.top-6,s:.8,r:-4}}
-  return{x:fx,y:fy-24,s:.62,r:0};
+/* mascota: salta de parada en parada según el scroll; al elegir salta al botón y al carrito */
+const pet=$("#pet"),slot=$("#petSlot"),petIn=pet.querySelector(".in");
+const mapEl=$("#map"),bigEl=document.querySelector(".sign .big"),tagEl=document.querySelector(".tag"),waEl=$("#heroWa"),ttEl=$("#tTitle"),introEl=document.querySelector(".mintro"),tabsEl=$("#tabs");
+const R=e=>e.getBoundingClientRect();
+const TR=e=>{const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect()};
+let px=null,py=null,ps=1,pr=8,petOn=false,cur=null,jumpT=null,jumpTm=[];
+const VW=()=>document.documentElement.clientWidth;
+/* paradas (la última que se cumple manda; al subir se repiten al revés) */
+const WP=[
+ {id:"home",ok:()=>true,t:()=>{const r=R(slot);return{x:r.left+r.width/2,y:r.top+r.height/2,s:r.width/100,r:8}}},
+ {id:"letra",ok:()=>scrollY>40,t:()=>{const r=R(bigEl);return{x:r.left+r.width*.07,y:r.top+r.height*.12,s:.8,r:-14}}},
+ {id:"texto",ok:()=>scrollY>150,t:()=>{const r=TR(tagEl);return{x:r.left+r.width*.12,y:r.top-8,s:.6,r:-6}}},
+ {id:"boton",ok:()=>scrollY>260,t:()=>{const r=R(waEl);return{x:r.left+r.width*.5,y:r.top-30,s:.55,r:6}}},
+ {id:"ladrillo",ok:()=>scrollY>410,t:()=>{const r=R(hero);return{x:VW()*.12,y:r.top+r.height*.7,s:.7,r:-8}}},
+ {id:"titulo",ok:()=>R(ttEl).top<innerHeight*.5,t:()=>{const r=TR(ttEl);return{x:r.left+r.width*.55,y:r.top+4,s:.7,r:5}}},
+ {id:"intro",ok:()=>R(introEl).top<innerHeight*.5,t:()=>{const r=R(introEl);return{x:r.left+r.width*.75,y:r.top-26,s:.65,r:7}}},
+ {id:"tabs",ok:()=>R(tabsEl).top<innerHeight*.5,t:()=>{const r=R(tabsEl);return{x:Math.min(r.right,VW()-70)-10,y:r.top+18,s:.7,r:18}}},
+ {id:"barra",ok:()=>R(tabsEl).top<innerHeight*.1,t:()=>{const vh=innerHeight,mx=document.documentElement.scrollHeight-vh,p=mx>0?scrollY/mx:0;return{x:VW()-38,y:60+p*(vh-150),s:.55,r:0}}},
+ {id:"mapa",ok:()=>{const r=R(mapEl);return r.top<innerHeight*.7&&r.bottom>60},t:()=>{const r=R(mapEl);return{x:r.right-64,y:r.top-6,s:.8,r:-4}}}
+];
+function hop(){petIn.classList.remove("hop");void petIn.offsetWidth;petIn.classList.add("hop")}
+function jumpPet(el){
+  jumpTm.forEach(clearTimeout);jumpTm=[];
+  jumpT=()=>{const r=R(el);return{x:r.left+r.width/2,y:r.top-34,s:.62,r:-6}};hop();
+  jumpTm.push(setTimeout(()=>{jumpT=()=>{const r=R(cart);return{x:r.left+r.width*.3,y:r.top-42,s:.62,r:0}};hop()},950));
+  jumpTm.push(setTimeout(()=>{jumpT=null;hop()},2000));
 }
 function tick(){
   if(petOn){
-    const t=target();
+    let w=WP[0];for(const q of WP){if(q.ok())w=q}
+    if(w.id!==cur){if(cur!==null)hop();cur=w.id;pet.classList.toggle("away",cur!=="home")}
+    const t=jumpT?jumpT():w.t();
     if(px===null){px=t.x;py=t.y;ps=t.s;pr=t.r}
-    const d=Math.hypot(t.x-px,t.y-py),k=RM||(mode==="home"&&d<40)?1:.085;
-    const lean=(!RM&&mode!=="home"&&d>30)?Math.max(-28,Math.min(28,(t.x-px)*.06)):0;
+    const d=Math.hypot(t.x-px,t.y-py),k=RM||(cur==="home"&&!jumpT&&d<40)?1:.1;
+    const lean=(!RM&&d>30)?Math.max(-28,Math.min(28,(t.x-px)*.06)):0;
     px+=(t.x-px)*k;py+=(t.y-py)*k;ps+=(t.s-ps)*k;pr+=(t.r+lean-pr)*k;
     pet.style.transform="translate("+(px-50)+"px,"+(py-70)+"px) rotate("+pr+"deg) scale("+ps+")";
   }
   requestAnimationFrame(tick);
 }
-function setMode(m){mode=m;pet.classList.toggle("away",m!=="home");resetB.classList.toggle("on",m!=="home")}
-function hop(){petIn.classList.remove("hop");void petIn.offsetWidth;petIn.classList.add("hop")}
-function onScr(){
-  if(mode==="home"&&scrollY>60){setMode("rail");hop()}
-  else if(mode==="rail"&&scrollY<=60)setMode("home");
-  const r=mapEl.getBoundingClientRect(),atMap=r.top<innerHeight*.7&&r.bottom>60;
-  if(atMap&&!wasMap&&(mode==="rail"||mode==="free")){wasMap=true;setMode("map");hop()}
-  else if(!atMap&&wasMap){wasMap=false;if(mode==="map"){setMode("rail");hop()}}
-}
-addEventListener("scroll",onScr,{passive:true});
-document.addEventListener("click",e=>{
-  if(mode==="home"||e.target.closest("#reset"))return;
-  fx=e.clientX;fy=e.clientY;setMode("free");
-  hop();
-});
-resetB.addEventListener("click",()=>{
-  setMode(scrollY>60?"rail":"home");
-  scrollTo({top:0,behavior:RM?"auto":"smooth"});
-});
 requestAnimationFrame(tick);
 
 /* dibujos de fondo con parallax suave */
@@ -560,8 +558,8 @@ $("#mapBtn").addEventListener("click",()=>{
 const dlg=$("#cita");
 function openBook(){
   const list=Object.values(SEL),sel=$("#s");
-  $("#chips").innerHTML=list.map(x=>"<span>"+x+"</span>").join("");
-  if(list.length){let m=[...sel.options].find(o=>o.text===list[0]);if(!m){m=new Option(list[0],list[0]);sel.add(m,1)}sel.value=m.value}
+  $("#chips").innerHTML=list.map(x=>"<span>"+x.n+(x.q>1?" ×"+x.q:"")+"</span>").join("");
+  if(list.length){const nm=list[0].n;let m=[...sel.options].find(o=>o.text===nm);if(!m){m=new Option(nm,nm);sel.add(m,1)}sel.value=m.value}
   $("#ok").style.display="none";
   if(!dlg.open)dlg.showModal();
 }
@@ -604,7 +602,7 @@ $("#f").addEventListener("submit",e=>{
   try{localStorage.setItem("citas",JSON.stringify(c))}catch(e){}
   const fecha=new Date(d.value+"T00:00").toLocaleDateString("es-PE",{weekday:"long",day:"numeric",month:"long"});
   const ids=Object.keys(SEL);
-  const extra=ids.length?"\n\nTratamientos que me interesan:\n"+ids.map(i=>"• "+SEL[i]+" ("+PRICE[i]+")").join("\n"):"";
+  const extra=ids.length?"\n\nTratamientos que me interesan:\n"+ids.map(i=>"• "+SEL[i].n+(SEL[i].q>1?" ×"+SEL[i].q:"")+" ("+PRICE[i]+")").join("\n"):"";
   const msg="Hola, quiero reservar una cita en Lud.\n\n*Nombre:* "+n.value.trim()+"\n*Teléfono:* "+t.value.trim()+"\n*Tratamiento:* "+s.value+"\n*Fecha:* "+fecha+"\n*Hora:* "+hour+extra+"\n\nQuedo atento(a) a su confirmación. Gracias.";
   const url=waUrl(msg);
   $("#wa").href=url;$("#ok").style.display="block";
