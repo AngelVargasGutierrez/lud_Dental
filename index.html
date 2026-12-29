@@ -79,7 +79,7 @@ button{font:inherit;color:inherit}
 .sign-text{position:relative;display:block;padding:18px 40px 8px}
 .sign .mini{position:absolute;left:-7%;top:4%;font:400 clamp(1.8rem,5.6vw,4.4rem)/1 var(--display);color:var(--cream);transform:rotate(-7deg);transform-origin:left bottom}
 .sign .big{display:block;font:400 clamp(9rem,31vw,24rem)/.85 var(--display);color:var(--cream);letter-spacing:-.01em;margin-left:clamp(3rem,12vw,9.5rem)}
-.sign .slot{position:absolute;right:-2%;top:-6%;width:clamp(64px,10vw,130px);aspect-ratio:100/140}
+.sign .pslot{position:absolute;right:-2%;top:-6%;width:clamp(64px,10vw,130px);aspect-ratio:100/140}
 .tag{font:400 clamp(1.9rem,4.8vw,3.4rem)/1.05 var(--display);color:var(--sand);-webkit-text-stroke:.07em #8e2b1d;paint-order:stroke fill;text-shadow:0 .06em 0 #8e2b1d,0 .14em .35em rgba(0,0,0,.45);opacity:0;margin-top:4px}
 .ribbon{display:inline-block;margin-top:14px;padding:9px 26px;background:var(--coral);color:var(--cream);font:400 clamp(1.05rem,2.5vw,1.5rem)/1.1 var(--display);transform:rotate(-3deg);box-shadow:0 8px 0 rgba(0,0,0,.25),0 14px 24px -8px rgba(0,0,0,.5);clip-path:polygon(0 0,100% 0,97% 50%,100% 100%,0 100%,3% 50%);opacity:0}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px;opacity:0}
@@ -288,7 +288,7 @@ input:focus,select:focus{outline:0;border-color:var(--coral);box-shadow:0 0 0 4p
   <div class="hero-in">
     <h1 class="sign" id="sign" aria-label="Lud, ortodoncia">
       <span class="sign-text puff xl" aria-hidden="true"><span class="mini">Ortodoncia</span><span class="big">Lud</span></span>
-      <span class="slot" id="petSlot" aria-hidden="true"></span>
+      <span class="pslot" id="petSlot" aria-hidden="true"></span>
     </h1>
     <p class="tag">Ortodoncia en Tacna</p>
     <p class="ribbon">con el precio claro desde la primera visita</p>
@@ -380,7 +380,7 @@ input:focus,select:focus{outline:0;border-color:var(--coral);box-shadow:0 0 0 4p
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const WA_NUMBER="51999999999"; // número real con código de país, sin +
+const WA_NUMBER="51902324915"; // número de prueba (Perú +51), sin +
 const waUrl=t=>"https://wa.me/"+WA_NUMBER+(t?"?text="+encodeURIComponent(t):"");
 $("#heroWa").href=waUrl("Hola, quiero consultar por ortodoncia");
 $("#y").textContent=new Date().getFullYear();
@@ -446,8 +446,8 @@ function selTab(i,focus){
 
 /* ---------- barra de consulta ---------- */
 const cart=$("#cart"),cartN=$("#cartN"),cartW=$("#cartW"),cartTag=$("#cartTag");
-function saved(){try{return JSON.parse(localStorage.getItem("lud_sel")||"{}")}catch(e){return{}}}
-function persist(){try{localStorage.setItem("lud_sel",JSON.stringify(SEL))}catch(e){}}
+try{localStorage.removeItem("lud_sel")}catch(e){}
+const PRICE={};MENU.forEach(m=>m.groups.forEach(g=>g.items.forEach(it=>PRICE[it.id]=it.p+(it.u?" "+it.u:""))));
 function paint(){
   $$(".pick").forEach(b=>{
     const on=!!SEL[b.dataset.id];
@@ -466,9 +466,8 @@ panels.addEventListener("click",e=>{
   const b=e.target.closest(".pick");if(!b)return;
   const id=b.dataset.id;
   if(SEL[id]){delete SEL[id]}else{SEL[id]=b.dataset.n}
-  persist();paint();bumpCart(SEL[id]);
+  paint();bumpCart(SEL[id]);
 });
-Object.assign(SEL,saved());
 paint();
 cart.querySelector("#cartGo").addEventListener("click",()=>{
   const list=Object.values(SEL);
@@ -604,8 +603,9 @@ $("#f").addEventListener("submit",e=>{
   c.push({nombre:n.value.trim(),tel:t.value.trim(),tratamiento:s.value,fecha:d.value,hora:hour});
   try{localStorage.setItem("citas",JSON.stringify(c))}catch(e){}
   const fecha=new Date(d.value+"T00:00").toLocaleDateString("es-PE",{weekday:"long",day:"numeric",month:"long"});
-  const extra=Object.values(SEL).length?"\nTambién me interesa: "+Object.values(SEL).join(", "):"";
-  const msg="Hola, quiero reservar una cita.\nNombre: "+n.value.trim()+"\nTeléfono: "+t.value.trim()+"\nTratamiento: "+s.value+"\nFecha: "+fecha+"\nHora: "+hour+extra;
+  const ids=Object.keys(SEL);
+  const extra=ids.length?"\n\nTratamientos que me interesan:\n"+ids.map(i=>"• "+SEL[i]+" ("+PRICE[i]+")").join("\n"):"";
+  const msg="Hola, quiero reservar una cita en Lud.\n\n*Nombre:* "+n.value.trim()+"\n*Teléfono:* "+t.value.trim()+"\n*Tratamiento:* "+s.value+"\n*Fecha:* "+fecha+"\n*Hora:* "+hour+extra+"\n\nQuedo atento(a) a su confirmación. Gracias.";
   const url=waUrl(msg);
   $("#wa").href=url;$("#ok").style.display="block";
   window.open(url,"_blank","noopener");
