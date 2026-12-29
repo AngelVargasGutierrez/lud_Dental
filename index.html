@@ -4,670 +4,509 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lud Tacna</title>
-<meta name="description" content="Ortodoncia en Tacna: brackets, alineadores invisibles y limpieza. Reserva tu primera consulta.">
-<meta name="theme-color" content="#ece5d8">
+<meta name="description" content="Ortodoncia en Tacna con el precio claro desde la primera visita. Elige tu tratamiento y reserva tu consulta por WhatsApp.">
+<meta name="theme-color" content="#123a52">
 <meta property="og:title" content="Lud Tacna">
-<meta property="og:description" content="Ortodoncia en Tacna con el precio claro desde la primera visita. Reserva tu consulta.">
+<meta property="og:description" content="Ortodoncia en Tacna con el precio claro desde la primera visita.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 30V16a12 12 0 0 1 24 0v14z' fill='%231d4e6b'/%3E%3Cpath d='M9 17q7 8 14 0' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3Crect x='7.6' y='15.6' width='2.8' height='2.8' rx='.7' fill='%23fff'/%3E%3Crect x='14.6' y='19.6' width='2.8' height='2.8' rx='.7' fill='%23e4745e'/%3E%3Crect x='21.6' y='15.6' width='2.8' height='2.8' rx='.7' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 30V16a12 12 0 0 1 24 0v14z' fill='%231d4e6b'/%3E%3Cpath d='M9 17q7 8 14 0' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3Crect x='7.600' y='15.600' width='2.800' height='2.800' rx='.7' fill='white'/%3E%3Crect x='14.600' y='19.600' width='2.800' height='2.800' rx='.7' fill='%23e4745e'/%3E%3Crect x='21.600' y='15.600' width='2.800' height='2.800' rx='.7' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Baloo+2:wght@400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
 <style>
-/* Diseño: una dentadura 3D fija que gira y cambia con cada sección, sobre fondos de color que se funden entre sí. Título gigante por tratamiento con su deslizador Antes y Después. Al inicio, un video de apertura. */
+/* Diseño: pared de azulejos con un letrero inflado que se estrella al cargar, mascota (la muela),
+   carta de tratamientos con pestañas y barra de consulta, reserva y ubicación con mapa. */
 :root{
-  color-scheme:light;
-  --ink:#16212b;
-  --muted:#56626c;
-  --blue:#1d4e6b;
-  --cta:#e4745e;
-  --mint:#7fc4b0;
-  --paper:#f5f1ea;
-  --line:#d9d3c7;
-  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
-  --body:"Source Serif 4",Georgia,system-ui,sans-serif;
+  --wall:#286b8c;
+  --wall-dark:#102f40;
+  --ink:#2a1a1a;
+  --ink2:#123a52;
+  --muted:#6b4a47;
+  --coral:#e4533f;
+  --coral-deep:#b83a2a;
+  --cream:#fff7ea;
+  --paper:#fdf6ee;
+  --sand:#ffd98a;
+  --green:#1fa855;
+  --line:#efdccf;
+  --display:"Lilita One","Baloo 2",system-ui,sans-serif;
+  --body:"Baloo 2",system-ui,sans-serif;
+  --label:"Archivo",system-ui,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono","Courier New",monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{font-family:var(--body);color:var(--ink);background:#ece5d8;line-height:1.6;font-size:1.0625rem;overflow-x:clip}
-h1,h2,h3{font-family:var(--display);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);font-size:1.0625rem;line-height:1.5;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1120px;margin:auto;padding:0 20px}
-h2{font-size:clamp(2.1rem,4.6vw,3.6rem)}
-.lead{color:var(--muted);max-width:60ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:99px;font:600 1rem var(--body);border:1.5px solid transparent;cursor:pointer;transition:background .2s,transform .2s}
-.btn-primary,.btn-blue{background:var(--cta);color:var(--ink)}
-.btn-primary:hover,.btn-blue:hover{background:#ee8a75;transform:scale(1.03)}
-.btn-white{background:#fff;color:var(--ink);box-shadow:0 10px 40px -10px rgba(0,0,0,.5);pointer-events:auto}
-.btn-white:hover{transform:scale(1.04)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sand);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
 
-/* capas fijas: arcos, nombre gigante, dentadura 3D */
-#arcs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-#arcs i{position:absolute;bottom:-2px;border-radius:999px 999px 0 0;background:rgba(255,255,255,.16)}
-#arcs i:nth-child(1){left:3%;width:19vw;height:62vh}
-#arcs i:nth-child(2){left:40%;width:24vw;height:78vh}
-#arcs i:nth-child(3){right:4%;width:17vw;height:54vh}
-#wm{position:fixed;left:50%;top:calc(64px + 3vh);transform:translateX(-50%);z-index:0;pointer-events:none;font:700 clamp(7rem,32vw,34rem)/.85 var(--display);letter-spacing:-.015em;color:#1d4e6b;white-space:nowrap;will-change:transform,opacity}
-#gl{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;z-index:1;pointer-events:none}
+/* pared de azulejos */
+.wall{position:relative;isolation:isolate;background-color:#1b5675;color:#fff;
+  background-image:
+   radial-gradient(ellipse 65% 60% at 50% 36%,rgba(255,238,196,.62),rgba(255,238,196,.16) 55%,rgba(255,238,196,0) 78%),
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='white' stop-opacity='.30'/%3E%3Cstop offset='.55' stop-color='white' stop-opacity='.04'/%3E%3Cstop offset='1' stop-color='black' stop-opacity='.14'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='80' fill='%23102f40'/%3E%3Cg fill='%23286b8c'%3E%3Crect x='3' y='3' width='114' height='34' rx='5'/%3E%3Crect x='63' y='43' width='114' height='34' rx='5'/%3E%3Crect x='-57' y='43' width='114' height='34' rx='5'/%3E%3C/g%3E%3Cg fill='url(%23g)'%3E%3Crect x='3' y='3' width='114' height='34' rx='5'/%3E%3Crect x='63' y='43' width='114' height='34' rx='5'/%3E%3Crect x='-57' y='43' width='114' height='34' rx='5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:auto,156px 104px}
+.wall::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.28;mix-blend-mode:multiply}
+.wall::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;box-shadow:inset 0 0 160px 30px rgba(6,22,32,.55)}
 
-/* barra superior */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;color:#fff;transition:background .3s,color .3s,border-color .3s;border-bottom:1px solid transparent}
-nav.solid{background:rgba(245,241,234,.82);backdrop-filter:saturate(180%) blur(18px);color:var(--ink);border-color:rgba(22,33,43,.1)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;max-width:1280px}
-.logo{font:700 1.2rem var(--display);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
-.logo svg{width:32px;height:32px}
-.links{display:flex;gap:28px;font-size:1rem;opacity:.95}
-.links a:hover{opacity:1}
-nav .btn{padding:9px 18px;font-size:.92rem}
-@media(max-width:760px){.links{display:none}}
+/* texto inflado (filtro SVG) */
+.puff{filter:url(#puffM)}
+.puff.xl{filter:url(#puffL)}
 
-/* WhatsApp flotante */
-.wa-fab{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;background:#22c55e;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.4);transition:transform .2s}
-.wa-fab:hover{transform:scale(1.08)}
-.mbar{display:none}
-.btn-ghost{border-color:currentColor;color:var(--ink);background:transparent}
-.btn-ghost:hover{background:var(--ink);color:var(--paper)}
-@media(max-width:760px){
-  .wa-fab{display:none}
-  nav .btn{display:none}
-  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(245,241,234,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
-  .mbar .btn{min-height:48px;padding:10px 12px}
-  .after{padding-bottom:76px}
-  .pin,.h0{padding-bottom:calc(7vh + 76px)}
-}
-.wa-fab svg{width:30px;height:30px;fill:#fff}
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:11px 24px;border-radius:99px;border:0;font:700 1.02rem var(--display);letter-spacing:.01em;cursor:pointer;box-shadow:0 8px 0 -2px rgba(0,0,0,.28),0 14px 26px -10px rgba(0,0,0,.5);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 -2px rgba(0,0,0,.28)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.wa{background:var(--green);color:#fff;position:relative}
+.cta .btn.wa::after{content:"";position:absolute;inset:0;border-radius:inherit;border:3px solid var(--green);animation:ring 2.4s ease-out infinite;pointer-events:none}
+.btn.light{background:var(--cream);color:var(--ink)}
+.btn.sand{background:var(--sand);color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}
 
-/* 1. apertura: video a pantalla completa que se retira y deja ver la dentadura */
-.track{position:relative}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-#hero{height:140vh;z-index:3}
-.film{position:relative;background:#0f1c26}
-.vidwrap{position:absolute;inset:0;background:#0f1c26;transform-origin:50% 50%;will-change:transform,opacity,border-radius;overflow:hidden;z-index:3}
-.vidwrap video{width:100%;height:100%;object-fit:cover;display:block}
-@media(max-aspect-ratio:1/1){.vidwrap video{object-fit:contain}}
-.vidtext{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;color:#fff;padding:14vh 20px 5vh;pointer-events:none;will-change:opacity,transform}
-.vt-h{font-size:clamp(2rem,4.4vw,4rem);max-width:16ch;text-shadow:0 2px 40px rgba(8,20,43,.6)}
-.vt-b{display:flex;flex-direction:column;align-items:center;gap:22px}
-.cue{color:#fff;font-size:.85rem;letter-spacing:.04em;display:flex;align-items:center;gap:10px;opacity:.85}
-.cue i{width:1.5px;height:34px;background:linear-gradient(#fff,transparent);display:block;animation:cue 1.8s ease-in-out infinite}
-@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.h0{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding:0 clamp(20px,4vw,60px) 7vh;color:var(--ink)}
-.h0 h1{font-size:clamp(1.9rem,3.6vw,3.2rem);max-width:11ch}
-.h0 p{max-width:34ch;font-size:.98rem;margin-bottom:16px}
-@media(max-width:760px){.h0{flex-direction:column;align-items:flex-start}}
+/* 1. portada */
+.hero{min-height:100svh;min-height:100vh;display:grid;place-items:center;overflow:hidden;padding:90px 20px 70px;text-align:center;background-color:#1b5675}
+.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:flex-end;gap:24px;padding:20px clamp(18px,4vw,48px);font:800 .86rem var(--label);letter-spacing:.02em}
+.top a{padding:8px 4px;border-bottom:2px solid transparent;transition:border-color .2s}
+.top a:hover{border-color:var(--sand)}
+.hero-in{position:relative;width:min(1000px,100%)}
+.sign{position:relative;display:inline-block;margin-bottom:6px;opacity:0;transform-origin:50% 60%}
+.sign-text{position:relative;display:block;padding:18px 40px 8px}
+.sign .mini{position:absolute;left:-7%;top:4%;font:400 clamp(1.8rem,5.6vw,4.4rem)/1 var(--display);color:var(--cream);transform:rotate(-7deg);transform-origin:left bottom}
+.sign .big{display:block;font:400 clamp(9rem,31vw,24rem)/.85 var(--display);color:var(--cream);letter-spacing:-.01em;margin-left:clamp(3rem,12vw,9.5rem)}
+.sign .muela{position:absolute;right:-2%;top:-6%;width:clamp(64px,10vw,130px);height:auto;transform:rotate(8deg);transform-origin:50% 100%;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}
+.tag{font:400 clamp(1.9rem,4.8vw,3.4rem)/1.05 var(--display);color:var(--sand);-webkit-text-stroke:.07em #8e2b1d;paint-order:stroke fill;text-shadow:0 .06em 0 #8e2b1d,0 .14em .35em rgba(0,0,0,.45);opacity:0;margin-top:4px}
+.ribbon{display:inline-block;margin-top:14px;padding:9px 26px;background:var(--coral);color:var(--cream);font:400 clamp(1.05rem,2.5vw,1.5rem)/1.1 var(--display);transform:rotate(-3deg);box-shadow:0 8px 0 rgba(0,0,0,.25),0 14px 24px -8px rgba(0,0,0,.5);clip-path:polygon(0 0,100% 0,97% 50%,100% 100%,0 100%,3% 50%);opacity:0}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px;opacity:0}
 
-/* escenas de tratamiento */
-.scene{position:relative;z-index:2}
-.pin{position:sticky;top:0;height:100vh;height:100svh;padding:0 clamp(20px,4vw,60px) 7vh;display:flex;flex-direction:column;justify-content:flex-end;color:var(--tc)}
-.scene.w{--tc:#fff}.scene.n{--tc:var(--ink)}
-.pin .row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
-.big{font:700 clamp(3.4rem,11vw,10rem)/.9 var(--display);letter-spacing:-.045em}
-.side{max-width:370px}
-.side p{margin-bottom:16px;font-size:1.15rem;line-height:1.55}
-.ba{display:flex;align-items:center;gap:12px;font-size:.95rem;font-weight:600;margin:4px 0 22px}
-.ba i{flex:1;height:2px;background:rgba(127,127,160,.35);position:relative;display:block}
-.ba b{position:absolute;left:0;top:0;height:2px;width:0;background:var(--tc)}
-.specs{display:flex;gap:12px 30px;flex-wrap:wrap;margin-bottom:22px}
-.specs dt{font-size:.9rem;opacity:.9}
-.specs dd{font:700 1.2rem var(--display);letter-spacing:-.01em}
-.lnk{display:inline-block;font-weight:600;font-size:1.05rem;border-bottom:2px solid currentColor;padding:10px 0 4px}
-.pin.stack{align-items:flex-start;justify-content:center}
-.pin.stack.r{align-items:flex-end}
-.pin.stack .col{max-width:none;width:min(46vw,640px)}
-.pin.stack .big{font-size:clamp(3rem,7.2vw,6.8rem)}
-.pin.stack .big{margin-bottom:18px}
-@media(max-width:760px){
-  .pin .row{flex-direction:column;align-items:flex-start;gap:16px}
-  .pin.stack,.pin.stack.r{justify-content:flex-end;align-items:flex-start}
-  .pin.stack .col{width:100%}
-  .big{font-size:clamp(3rem,16vw,5rem)}
-  .side p{font-size:.95rem}
-}
+/* 2. carta */
+.menu{position:relative;padding:clamp(60px,9vw,110px) 0 clamp(60px,9vw,100px);overflow:hidden}
+.mhead{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.title{font:400 clamp(4.2rem,12vw,8.6rem)/.9 var(--display);color:var(--coral);letter-spacing:-.005em;padding:8px 18px 12px 0;opacity:0}
+.title.in{animation:pop 700ms cubic-bezier(.2,1.5,.4,1) forwards}
+.mintro{max-width:36ch;font-weight:500;color:var(--muted)}
+.mintro b{color:var(--coral-deep);font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:34px 0 26px}
+.tab{min-height:44px;padding:8px 22px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font:700 .95rem var(--body);cursor:pointer;color:var(--ink);transition:background .2s,color .2s,transform .2s,border-color .2s}
+.tab:hover{border-color:var(--coral)}
+.tab[aria-selected=true]{background:var(--coral);border-color:var(--coral);color:#fff;transform:scale(1.04)}
+.panel{display:none;gap:20px}
+.panel.on{display:grid;animation:fadeup .45s ease both}
+.card{position:relative;background:#fff;border-radius:22px;padding:22px clamp(18px,3vw,28px) 10px;box-shadow:0 18px 40px -26px rgba(120,60,40,.55);overflow:hidden}
+.card>h3{font:700 1.15rem var(--body);color:var(--ink);margin-bottom:8px;position:relative;z-index:1}
+.row{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 22px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.badge{display:inline-block;margin-bottom:4px;padding:2px 12px;border-radius:99px;background:#ffdcc9;color:var(--coral-deep);font:700 .78rem var(--body)}
+.row h4{font:700 1.05rem var(--body)}
+.row p{color:var(--muted);font-size:.93rem;line-height:1.35}
+.price{font:700 1.15rem var(--mono);color:var(--coral-deep);text-align:right;white-space:nowrap}
+.price small{display:block;font:500 .74rem var(--body);color:var(--muted)}
+.pick{position:relative;min-height:44px;min-width:112px;padding:8px 18px;border-radius:99px;border:0;background:var(--ink);color:#fff;font:700 .95rem var(--body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,transform .15s}
+.pick:hover{transform:translateY(-2px)}
+.pick svg{width:18px;height:18px}
+.pick[aria-pressed=true]{background:var(--green)}
+.pick .tap{position:absolute;right:-8px;bottom:-16px;width:30px;height:30px;pointer-events:none;animation:tap 1.6s ease-in-out infinite}
+.pick[aria-pressed=true] .tap{display:none}
+.row.free .price{color:var(--green)}
+.mnote{text-align:center;margin-top:26px;color:var(--muted);font-size:.93rem}
+.doodles i{position:absolute;display:block;pointer-events:none;color:#f0b9a4;opacity:.5;will-change:transform}
+.doodles svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 
-/* contenido posterior: cubre la dentadura */
-.after{position:relative;z-index:4;background:var(--paper)}
-.marquee{overflow:hidden;white-space:nowrap;padding:3vh 0;border-bottom:1px solid var(--line);background:#fff}
-.marquee div{display:inline-flex;animation:mq 38s linear infinite}
-.marquee span{font:700 clamp(2.4rem,7vw,5.6rem)/1 var(--display);letter-spacing:-.03em;padding-right:.6em;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
-.marquee span:nth-child(even){color:var(--blue);-webkit-text-stroke:0}
-@keyframes mq{to{transform:translateX(-50%)}}
-
-#statement{padding:18vh 0}
-#statement p{font:700 clamp(1.9rem,4.8vw,3.9rem)/1.12 var(--display);letter-spacing:-.03em;max-width:20em}
-#statement .w{opacity:.16}
-
-.tt-sec{padding:6vh 0 14vh}
-.tt{margin-top:34px;border-top:2px solid var(--ink)}
-.tr{display:grid;grid-template-columns:44px 1.1fr 1.6fr 140px 130px auto;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
-.tr:hover{background:#fff}
-.tr .n{font:700 .95rem var(--display);color:var(--blue);font-variant-numeric:tabular-nums}
-.tr h3{font-size:1.3rem}
-.tr p{color:var(--muted);font-size:.98rem}
-.tr .d{font-weight:600;font-variant-numeric:tabular-nums}
-.tr .d small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
-.tr .d.r{text-align:right}
-.tr .btn{min-height:44px;padding:8px 20px;font-size:.95rem}
-@media(max-width:860px){.tr{grid-template-columns:34px 1fr 1fr;row-gap:6px}.tr p{grid-column:2/4}.tr .d.r{text-align:left}.tr .btn{grid-column:2/4;justify-self:start;margin-top:6px}}
-.note{color:var(--muted);font-size:.82rem;margin-top:22px}
-
-.bite{padding:12vh 0;background:#fff;border-block:1px solid var(--line)}
-.bite-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.bite-grid>div{padding:28px;border-right:1px solid var(--line)}
-.bite-grid>div:last-child{border-right:0}
-.bite-grid h3{font-size:1.5rem;margin-bottom:4px}
-.bite-grid em{display:block;font-style:normal;color:var(--blue);font-weight:600;font-size:.88rem;margin-bottom:10px}
-.bite-grid p{color:var(--muted);font-size:.96rem}
-@media(max-width:760px){.bite-grid{grid-template-columns:1fr}.bite-grid>div{border-right:0;border-bottom:1px solid var(--line)}.bite-grid>div:last-child{border-bottom:0}}
-
-#proceso{background:var(--ink);color:#fff;padding:14vh 0}
-.proc{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;margin-top:40px;align-items:start}
-.proc .steps{padding:8vh 0 18vh}
-.step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .4s}
-.step.on{opacity:1}
-.step b{font:700 1rem var(--display);color:var(--mint);font-variant-numeric:tabular-nums}
-.step h3{font-size:clamp(2rem,4vw,3.2rem);margin:8px 0 12px}
-.step p{color:#c9d3da;max-width:34ch;font-size:1.15rem}
-.phone{position:sticky;top:calc(50vh - 280px);width:min(100%,290px);margin:0 auto;aspect-ratio:9/16;max-height:560px;border-radius:44px;padding:10px;background:#22323f;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
-.phone video{width:100%;height:100%;object-fit:cover;border-radius:34px;display:block;background:#f6f9ff}
-@media(max-width:860px){.proc{grid-template-columns:1fr}.phone{position:relative;top:0;order:-1;width:230px}.step{min-height:34vh}.proc .steps{padding:0}}
-
-.nums{padding:16vh 0}
-.nums .row{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
-.nums b{display:block;font:700 clamp(2.6rem,6vw,4.8rem)/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.nums span{color:var(--muted);font-size:.95rem}
-@media(max-width:760px){.nums .row{grid-template-columns:1fr 1fr}}
-
-.reviews{padding:0 0 14vh}
-.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px;margin-top:34px}
-.quote{border-left:3px solid var(--blue);padding-left:20px}
-.quote p{font:500 1.3rem/1.4 var(--display);margin-bottom:12px;letter-spacing:-.01em}
-.quote cite{font-style:normal;color:var(--muted);font-size:.9rem}
-
-.faq{max-width:780px;padding-bottom:14vh}
-details{border-bottom:1px solid var(--line);padding:20px 0}
-summary{cursor:pointer;font:600 1.1rem var(--body);list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--blue);font-size:1.5rem;line-height:1}
-details[open] summary::after{content:"\2212"}
-details p{color:var(--muted);margin-top:10px;max-width:65ch}
-.faq h2{margin-bottom:20px}
-
-#cita{background:#fff;border-top:1px solid var(--line);padding:14vh 0}
-.book{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
-@media(max-width:900px){.book{grid-template-columns:1fr}}
-.info{list-style:none;margin-top:30px;display:grid;gap:18px}
-.info b{display:block}
-.info small{color:var(--muted);font-size:.92rem}
-form{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:32px}
-label,.lab{display:block;font-size:.88rem;font-weight:600;margin-bottom:6px}
-.f{margin-bottom:18px}
-input,select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink);transition:border-color .2s}
-input:focus,select:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,107,.18)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:480px){.row2{grid-template-columns:1fr}}
+/* 3. reserva */
+.book{padding:clamp(56px,8vw,96px) 0;background:var(--cream);border-top:1px solid var(--line)}
+.bgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.btitle{font:400 clamp(2.6rem,6vw,4.4rem)/1 var(--display);color:var(--coral)}
+.book p.lead{margin-top:14px;color:var(--muted);max-width:40ch;font-weight:500}
+form{background:#fff;border-radius:26px;padding:clamp(20px,4vw,32px);box-shadow:0 22px 50px -30px rgba(120,60,40,.6)}
+label,.lab{display:block;font:700 .92rem var(--body);margin-bottom:6px}
+.f{margin-bottom:16px}
+input,select{width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;font:inherit;background:#fffdfa;color:var(--ink);transition:border-color .2s}
+input:focus,select:focus{outline:0;border-color:var(--coral);box-shadow:0 0 0 4px rgba(228,83,63,.18)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .slots{display:flex;flex-wrap:wrap;gap:8px}
-.slot{padding:9px 16px;border-radius:99px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font:500 .92rem var(--body);font-variant-numeric:tabular-nums;color:var(--ink);transition:.15s}
-.slot:hover{border-color:var(--blue)}
-.slot.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.slot{min-height:44px;padding:8px 18px;border-radius:99px;border:2px solid var(--line);background:#fff;font:600 .95rem var(--body);cursor:pointer;font-variant-numeric:tabular-nums;transition:.15s}
+.slot:hover{border-color:var(--coral)}
+.slot.on{background:var(--coral);border-color:var(--coral);color:#fff}
 .slot.off{opacity:.4;pointer-events:none;text-decoration:line-through}
-.hint{color:var(--muted);font-size:.9rem}
-.err{color:#b42323;font-size:.84rem;margin-top:5px;display:none}
+.hint{color:var(--muted);font-size:.92rem}
+.err{display:none;color:#b42323;font-size:.86rem;margin-top:4px}
 .f.bad .err{display:block}
 .f.bad input,.f.bad select{border-color:#b42323}
-.ok{display:none;background:#e8f1ec;border:1px solid #a9cfc0;border-radius:12px;padding:16px;margin-top:16px;font-size:.95rem}
-.ok a{color:var(--blue);font-weight:600;text-decoration:underline}
-footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:.88rem;background:var(--paper)}
+.ok{display:none;margin-top:14px;padding:14px 16px;border-radius:14px;background:#e6f6ec;border:1px solid #a7dcb9;font-size:.95rem}
+.ok a{color:var(--coral-deep);font-weight:700;text-decoration:underline}
 
-.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.js .rv.in{opacity:1;transform:none}
+/* 4. ubicación */
+.loc{padding:clamp(60px,9vw,100px) 0 130px}
+.lgrid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,4vw,56px);align-items:start}
+.eyebrow{font:800 1.15rem var(--label);letter-spacing:.04em;color:var(--cream);text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.ltitle{font:400 clamp(5.4rem,15vw,10rem)/.9 var(--display);color:var(--cream);padding:4px 16px 12px 0}
+.info{display:grid;gap:14px;margin-top:10px}
+.ic{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:16px 18px;border-radius:20px;background:rgba(10,30,44,.62);backdrop-filter:blur(3px)}
+.ic .dot{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink2);display:grid;place-items:center}
+.ic .dot svg{width:22px;height:22px}
+.ic small{display:block;font:800 .74rem var(--label);letter-spacing:.07em;color:var(--sand);text-transform:uppercase}
+.ic b{display:block;font:700 1.12rem/1.3 var(--label);color:#fff}
+.ic span.s{display:block;font-size:.88rem;color:#d8e6ee}
+.state{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:1px 10px;border-radius:99px;background:var(--cream);color:var(--coral-deep);font:800 .72rem var(--label);letter-spacing:0;text-transform:none;vertical-align:middle}
+.state::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.state.open{color:#12803d}
+.soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.soc a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 16px;border-radius:99px;background:var(--cream);color:var(--ink);font:800 .9rem var(--label)}
+.soc svg{width:16px;height:16px}
+.lbtn{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.mapw{position:relative}
+.mapw h3{font:700 1.5rem var(--label);color:#fff;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.mapw h3 svg{width:20px;height:20px;color:var(--sand)}
+.map{position:relative;aspect-ratio:4/3.6;border-radius:24px;overflow:hidden;background:#dedad2 repeating-linear-gradient(45deg,rgba(0,0,0,.03) 0 12px,transparent 12px 24px);box-shadow:0 24px 50px -22px rgba(0,0,0,.7)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.maptap{position:absolute;left:0;right:0;bottom:0;min-height:52px;border:0;background:var(--coral);color:#fff;font:700 1.02rem var(--display);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.maptap svg{width:20px;height:20px}
+.map.live .maptap{display:none}
+.perch{position:absolute;right:30px;top:-72px;width:84px;z-index:2;animation:peek 3.4s ease-in-out infinite;transform-origin:50% 100%}
+.foot{position:relative;margin-top:44px;text-align:center;color:rgba(255,255,255,.75);font-size:.86rem}
 
-/* modo plano: movimiento reducido o sin WebGL. Cada tratamiento es un bloque de color. */
-.flat #gl,.flat #wm,.flat #arcs{display:none}
-.flat #hero{height:auto}
-.flat #hero .stage{position:relative;height:auto}
-.flat .film{height:auto!important}
-.flat .film .stage{position:relative;height:auto}
-.flat .vidwrap{position:relative;height:62vh}
-.flat .h0{position:relative;opacity:1;background:#f7c3b5;padding-top:8vh;flex-wrap:wrap}
-.flat .scene{height:auto!important;background:var(--sbg)}
-.flat .pin{position:relative;height:auto;min-height:70vh;padding-top:10vh}
-.flat .ba{display:none}
-.rm .marquee div{animation:none}
-.rm .step{opacity:1;min-height:0;padding:30px 0}
-.rm .phone{position:relative;top:0}
-.rm #statement .w{opacity:1}
-.rm .rv{opacity:1!important;transform:none!important}
-.rm .cue{display:none}
+/* mascota y barra de consulta */
+.muela{display:block}
+.peeker{position:fixed;right:-4px;top:40%;width:74px;z-index:30;pointer-events:none;transform-origin:100% 80%;animation:peekTilt 3.6s ease-in-out infinite;transition:opacity .4s,transform .5s}
+.peeker.hide{opacity:0;transform:translateX(90px)}
+.cart{position:fixed;left:50%;bottom:16px;z-index:60;width:min(540px,calc(100% - 24px));display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 22px;border-radius:99px;background:var(--ink);color:#fff;font:700 .98rem var(--body);box-shadow:0 18px 40px -10px rgba(0,0,0,.6);transform:translateX(-50%)}
+.cart.on{display:flex;animation:cartin .5s cubic-bezier(.2,1.4,.4,1) both}
+.cart .n.bump{animation:bump .4s}
+.cart .pet{position:absolute;left:34px;top:-62px;width:58px;pointer-events:none;animation:peekTilt 3.6s ease-in-out infinite;transform-origin:50% 100%}
+.cart .tagname{position:absolute;left:8px;top:-76px;max-width:60%;padding:3px 12px;border-radius:99px;background:#fff;color:var(--ink);border:2px solid var(--coral);font:700 .74rem var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:pop 500ms cubic-bezier(.2,1.5,.4,1) both;display:none}
 
-/* acabado premium */
-::selection{background:var(--cta);color:var(--ink)}
-body{font-feature-settings:"kern","liga";text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-optical-sizing:auto}
-.btn-primary{box-shadow:0 10px 24px -12px rgba(228,116,94,.95)}
-.btn-primary:hover{box-shadow:0 18px 32px -14px rgba(228,116,94,.95)}
-.after{border-radius:36px 36px 0 0;overflow:clip;margin-top:-36px;box-shadow:0 -30px 60px -30px rgba(22,33,43,.4)}
-nav{overflow:visible}
-#prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--cta);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
-.links a{position:relative;padding:8px 0}
-.links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
-.links a:hover::after,.links a.act::after{transform:scaleX(1)}
-.tr{border-radius:14px;transition:background .25s,padding .25s}
-.tr:hover{padding-left:14px;padding-right:14px}
-@keyframes rise{from{opacity:0;transform:translateY(40%)}}
-@keyframes fadein{from{opacity:0}}
-#wm span{display:inline-block;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*80ms + 120ms)}
-#gl{animation:fadein 1.4s .25s both}
-.rm #wm span,.rm #gl{animation:none}
+/* animaciones */
+@keyframes slam{0%{opacity:0;transform:scale(3.4);filter:blur(24px)}55%{opacity:1;transform:scale(.94);filter:blur(0)}72%{transform:scale(1.03)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes quake{0%,100%{transform:translate(0)}15%{transform:translate(-7px,5px)}30%{transform:translate(6px,-5px)}45%{transform:translate(-5px,-3px)}60%{transform:translate(4px,4px)}80%{transform:translate(-2px,2px)}}
+@keyframes pop{0%{opacity:0;transform:scale(.4) rotate(-6deg)}70%{opacity:1;transform:scale(1.08) rotate(1deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes popRibbon{0%{opacity:0;transform:rotate(-3deg) scale(.3)}70%{opacity:1;transform:rotate(-3deg) scale(1.1)}100%{opacity:1;transform:rotate(-3deg) scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ring{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(1.35,1.6);opacity:0}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.018)}}
+@keyframes tap{0%,100%{transform:translate(0,0) scale(1)}45%{transform:translate(-6px,-8px) scale(.9)}}
+@keyframes peekTilt{0%,100%{transform:rotate(-4deg) translateX(0)}50%{transform:rotate(5deg) translateX(-6px)}}
+@keyframes peek{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg) translateY(-4px)}}
+@keyframes cartin{from{opacity:0;transform:translate(-50%,40px) scale(.9)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes bump{40%{transform:scale(1.5)}}
+.go .sign{animation:slam 1300ms cubic-bezier(.2,.8,.25,1) forwards}
+.go .sign.set{animation:breathe 5s ease-in-out infinite;opacity:1}
+.go .tag{animation:pop 700ms cubic-bezier(.2,1.5,.4,1) 1000ms forwards}
+.go .ribbon{animation:popRibbon 700ms cubic-bezier(.2,1.5,.4,1) 1200ms forwards}
+.go .cta{animation:rise 800ms ease 1500ms forwards}
+.go .top{animation:rise 800ms ease 1600ms both}
+.hero.quake{animation:quake 420ms linear}
+
+/* adaptación */
+@media(max-width:900px){
+  .bgrid,.lgrid{grid-template-columns:1fr}
+  .perch{right:16px;top:-62px;width:70px}
+}
+@media(max-width:640px){
+  .top{gap:12px;font-size:.78rem}
+  .row{grid-template-columns:minmax(0,1fr) auto;row-gap:10px}
+  .row .pick{grid-column:1/3;justify-self:stretch}
+  .r2{grid-template-columns:1fr}
+  .sign-text{padding:18px 12px 6px}
+  .peeker{width:56px}
+  .mhead{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .sign,.tag,.ribbon,.cta,.title{opacity:1!important}
+  .peeker{display:none}
+}
 </style>
 </head>
 <body>
 
-<div id="arcs" aria-hidden="true"><i></i><i></i><i></i></div>
-<div id="wm" aria-hidden="true"><span style="--i:0">L</span><span style="--i:1">u</span><span style="--i:2">d</span></div>
-<canvas id="gl" aria-hidden="true"></canvas>
+<!-- filtros de relieve inflado y mascota -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="puffL" x="-8%" y="-12%" width="116%" height="136%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="11" result="b"/>
+      <feDiffuseLighting in="b" surfaceScale="14" diffuseConstant="1.4" lighting-color="#ffffff" result="d"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting>
+      <feSpecularLighting in="b" surfaceScale="14" specularConstant=".95" specularExponent="26" lighting-color="#ffffff" result="s"><feDistantLight azimuth="225" elevation="48"/></feSpecularLighting>
+      <feComposite in="d" in2="SourceGraphic" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="m"/>
+      <feComposite in="m" in2="SourceAlpha" operator="in" result="mi"/>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="si"/>
+      <feComposite in="mi" in2="si" operator="arithmetic" k1="0" k2="1" k3="1" k4=".07" result="lit"/>
+      <feComposite in="lit" in2="SourceAlpha" operator="in" result="lit2"/>
+      <feDropShadow in="lit2" dx="0" dy="14" stdDeviation="10" flood-color="#000" flood-opacity=".42"/>
+    </filter>
+    <filter id="puffM" x="-8%" y="-12%" width="116%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/>
+      <feDiffuseLighting in="b" surfaceScale="8" diffuseConstant="1.4" lighting-color="#ffffff" result="d"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting>
+      <feSpecularLighting in="b" surfaceScale="8" specularConstant=".9" specularExponent="26" lighting-color="#ffffff" result="s"><feDistantLight azimuth="225" elevation="48"/></feSpecularLighting>
+      <feComposite in="d" in2="SourceGraphic" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="m"/>
+      <feComposite in="m" in2="SourceAlpha" operator="in" result="mi"/>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="si"/>
+      <feComposite in="mi" in2="si" operator="arithmetic" k1="0" k2="1" k3="1" k4=".07" result="lit"/>
+      <feComposite in="lit" in2="SourceAlpha" operator="in" result="lit2"/>
+      <feDropShadow in="lit2" dx="0" dy="7" stdDeviation="5" flood-color="#5a1a10" flood-opacity=".38"/>
+    </filter>
+    <linearGradient id="enamel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9e2d6"/></linearGradient>
+    <symbol id="muela" viewBox="0 0 100 140">
+      <path d="M50 10C30 -2 7 8 9 36c2 22 12 28 16 52 2 20 4 44 15 44 8 0 8-20 10-30 2 10 2 30 10 30 11 0 13-24 15-44 4-24 14-30 16-52C93 8 70-2 50 10z" fill="url(#enamel)" stroke="#2a1a1a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M22 26c4-8 12-12 20-12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+      <ellipse cx="36" cy="44" rx="6" ry="8" fill="#2a1a1a"/><ellipse cx="64" cy="44" rx="6" ry="8" fill="#2a1a1a"/>
+      <circle cx="38" cy="41" r="2.200" fill="#fff"/><circle cx="66" cy="41" r="2.200" fill="#fff"/>
+      <ellipse cx="26" cy="58" rx="7" ry="4.500" fill="#e4745e" opacity=".55"/><ellipse cx="74" cy="58" rx="7" ry="4.500" fill="#e4745e" opacity=".55"/>
+      <path d="M38 60q12 14 24 0" fill="#7a1f1a" stroke="#2a1a1a" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M43 65q7 6 14 0" fill="#e4745e"/>
+      <rect x="68" y="22" width="14" height="14" rx="3" fill="#cfd6e0" stroke="#2a1a1a" stroke-width="2.600"/><path d="M60 29h30" stroke="#2a1a1a" stroke-width="2.600" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
 
-<nav id="nav" class="solid"><i id="prog" aria-hidden="true"></i><div class="wrap">
-  <a class="logo" href="#inicio" aria-label="Lud, inicio">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 30V16a12 12 0 0 1 24 0v14z" fill="#1d4e6b"/><path d="M9 17q7 8 14 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><rect x="7.6" y="15.6" width="2.8" height="2.8" rx=".7" fill="#fff"/><rect x="14.6" y="19.6" width="2.8" height="2.8" rx=".7" fill="#e4745e"/><rect x="21.6" y="15.6" width="2.8" height="2.8" rx=".7" fill="#fff"/></svg>
-    Lud
-  </a>
-  <div class="links"><a href="#orto">Ortodoncia</a><a href="#alin">Alineadores</a><a href="#limp">Limpieza</a><a href="#proceso">Proceso</a><a href="#faq">Preguntas</a></div>
-  <a class="btn btn-primary" href="#cita">Reservar cita</a>
-</div></nav>
+<!-- mascota que acompaña -->
+<div class="peeker" id="peeker" aria-hidden="true"><svg class="muela" viewBox="0 0 100 140"><use href="#muela"/></svg></div>
 
-<a class="wa-fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.8 1.5 5.6 1.5C23 28.5 28.6 22.900 28.600 16S23 3 16 3zm0 23.300c-1.800 0-3.500-.5-5-1.400l-.4-.2-4.400 1.200 1.200-4.300-.3-.4a10.200 10.200 0 0 1-1.600-5.500C5.500 9.500 10.200 5 16 5s10.500 4.600 10.500 10.300S21.800 26.300 16 26.300zm5.700-7.600c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.600 8.600 0 0 1-4.300-3.700c-.3-.6.300-.5.900-1.600.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100c.2.200 2.100 3.300 5.200 4.500 1.900.8 2.700.9 3.600.7.600-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500-.3-.2-.6-.4z"/></svg></a>
-
-<div class="mbar"><a class="btn btn-primary" href="#cita">Reservar cita</a><a class="btn btn-ghost" id="waBar" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
-
-<!-- 1. APERTURA Y ESCENA 0 -->
-<header class="track" id="hero"><div class="stage" id="inicio">
-  <div class="h0" id="h0">
-    <h1>Tu ortodoncista en Tacna, sin sorpresas</h1>
-    <div><p>Primero revisamos y te explicamos qué necesitas y cuánto cuesta. Tú decides si empezamos.</p><a class="btn btn-blue" href="#cita">Reservar por WhatsApp</a></div>
-  </div>
-</div></header>
-
-<!-- 2. ORTODONCIA -->
-<section class="scene w" id="orto" style="height:210vh;--sbg:#1d4e6b"><div class="pin">
-  <div class="row">
-    <h2 class="big">Ortodoncia</h2>
-    <div class="side">
-      <p>Alineamos los dientes poco a poco con brackets y controles periódicos. Para adolescentes y adultos.</p>
-      <div class="ba"><span>Antes</span><i><b data-bar></b></i><span>Después</span></div>
-      <dl class="specs"><div><dt>Precio al mes</dt><dd>Desde S/ 150</dd></div><div><dt>Duración</dt><dd>1 a 2 años</dd></div><div><dt>Control</dt><dd>Cada mes</dd></div></dl>
-      <a class="lnk" data-wa="Hola, quiero consultar por ortodoncia" href="#cita">Consultar por ortodoncia</a>
+<!-- 1. PORTADA -->
+<header class="hero wall" id="inicio">
+  <nav class="top" aria-label="Principal"><a href="#tratamientos">Tratamientos</a><a href="#cita">Reservar</a><a href="#ubicacion">Tacna</a></nav>
+  <div class="hero-in">
+    <h1 class="sign" id="sign" aria-label="Lud, ortodoncia">
+      <span class="sign-text puff xl" aria-hidden="true"><span class="mini">Ortodoncia</span><span class="big">Lud</span></span>
+      <svg class="muela" viewBox="0 0 100 140" aria-hidden="true"><use href="#muela"/></svg>
+    </h1>
+    <p class="tag">Ortodoncia en Tacna</p>
+    <p class="ribbon">con el precio claro desde la primera visita</p>
+    <div class="cta">
+      <a class="btn wa" id="heroWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.400 8.600 3.400 15.500c0 2.300.6 4.400 1.700 6.300L3 29l7.400-2c1.800 1 3.800 1.500 5.600 1.500C23 28.500 28.600 22.900 28.600 16S23 3 16 3zm5.700 15.700c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.600 8.600 0 0 1-4.300-3.700c-.3-.6.300-.5.900-1.600.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100c.2.200 2.100 3.300 5.200 4.500 1.900.8 2.700.9 3.600.7.600-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500-.3-.2-.6-.4z"/></svg>Habla con nosotros</a>
+      <a class="btn light" href="#tratamientos">Ver tratamientos</a>
     </div>
   </div>
-</div></section>
+</header>
 
-<!-- 3. ALINEADORES -->
-<section class="scene w" id="alin" style="height:210vh;--sbg:#2f6b5e"><div class="pin stack r">
-  <div class="col">
-    <h2 class="big">Alineadores</h2>
-    <div class="side">
-      <p>Férulas transparentes y removibles, diseñadas sobre tu escáner 3D. Casi nadie nota que las llevas.</p>
-      <div class="ba"><span>Antes</span><i><b data-bar></b></i><span>Después</span></div>
-      <dl class="specs"><div><dt>Precio al mes</dt><dd>Desde S/ 220</dd></div><div><dt>Duración</dt><dd>12 a 18 meses</dd></div><div><dt>Control</dt><dd>Cada 6 semanas</dd></div></dl>
-      <a class="lnk" data-wa="Hola, quiero consultar por alineadores" href="#cita">Consultar por alineadores</a>
+<!-- 2. TRATAMIENTOS -->
+<main>
+<section class="menu" id="tratamientos">
+  <div class="doodles" aria-hidden="true" id="doodles">
+    <i data-s=".05" style="right:-30px;top:60px;width:230px;height:260px"><svg viewBox="0 0 100 130"><path d="M50 10C30 0 8 10 10 36c2 20 12 26 16 48 2 18 4 40 14 40 7 0 8-18 10-28 2 10 3 28 10 28 10 0 12-22 14-40 4-22 14-28 16-48C92 10 70 0 50 10z"/><path d="M30 40q20 14 40 0"/></svg></i>
+    <i data-s="-.04" style="left:-40px;top:420px;width:200px;height:300px"><svg viewBox="0 0 80 140"><rect x="30" y="4" width="20" height="60" rx="8"/><path d="M26 64h28v60a14 14 0 0 1-28 0z"/><path d="M34 14v32M40 10v36M46 14v32"/></svg></i>
+    <i data-s=".06" style="right:-50px;top:820px;width:250px;height:190px"><svg viewBox="0 0 140 100"><path d="M8 70C8 30 40 12 70 12s62 18 62 58c0 10-10 16-18 12-14-6-22-24-44-24S34 76 26 82C18 86 8 80 8 70z"/><path d="M30 60h6M52 56h6M76 56h6M98 60h6"/></svg></i>
+    <i data-s="-.05" style="left:-30px;top:1000px;width:220px;height:150px"><svg viewBox="0 0 140 90"><path d="M10 56h120"/><rect x="26" y="40" width="22" height="22" rx="5"/><rect x="59" y="40" width="22" height="22" rx="5"/><rect x="92" y="40" width="22" height="22" rx="5"/><path d="M10 56C40 80 100 80 130 56"/></svg></i>
+  </div>
+  <div class="wrap">
+    <div class="mhead">
+      <h2 class="title puff" id="tTitle">Tratamientos</h2>
+      <p class="mintro">Elige tus tratamientos con el botón <b>Elegir</b>, y envía tu consulta por <b>WhatsApp</b>.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Tipos de tratamiento" id="tabs"></div>
+    <div id="panels"></div>
+    <p class="mnote">Precios de ejemplo en soles. El presupuesto final lo das con tu diagnóstico, sin costo.</p>
+  </div>
+</section>
+
+<!-- 3. RESERVA -->
+<section class="book" id="cita">
+  <div class="wrap bgrid">
+    <div>
+      <h2 class="btitle">Reserva tu cita</h2>
+      <p class="lead">Elige día y hora. Te confirmamos por WhatsApp en menos de una hora dentro del horario de atención. La primera consulta no tiene costo.</p>
+    </div>
+    <form id="f" novalidate>
+      <div class="f"><label for="n">Nombre completo</label><input id="n" autocomplete="name" placeholder="María Pérez"><div class="err">Escribe tu nombre completo.</div></div>
+      <div class="r2">
+        <div class="f"><label for="t">Teléfono</label><input id="t" type="tel" autocomplete="tel" placeholder="999 999 999"><div class="err">Escribe un teléfono de al menos 7 dígitos.</div></div>
+        <div class="f"><label for="s">Tratamiento</label>
+          <select id="s"><option value="">Selecciona uno</option><option>Brackets metálicos</option><option>Brackets estéticos</option><option>Alineadores invisibles</option><option>Limpieza dental</option><option>Ortodoncia infantil</option><option>Retenedores</option><option>Primera consulta</option></select>
+          <div class="err">Selecciona un tratamiento.</div></div>
+      </div>
+      <div class="f"><label for="d">Fecha</label><input id="d" type="date"><div class="err">Elige un día de lunes a sábado.</div></div>
+      <div class="f"><span class="lab">Hora</span><div class="slots" id="slots" role="group" aria-label="Horas disponibles"></div><div class="err">Elige una hora.</div></div>
+      <button class="btn wa" style="width:100%" type="submit">Enviar solicitud por WhatsApp</button>
+      <div class="ok" id="ok" role="status">Se abrió WhatsApp con los datos de tu cita. Si no se abrió, <a id="wa" target="_blank" rel="noopener">ábrelo aquí</a>.</div>
+    </form>
+  </div>
+</section>
+
+<!-- 4. UBICACIÓN -->
+<section class="loc wall" id="ubicacion">
+  <div class="wrap lgrid">
+    <div>
+      <p class="eyebrow">TE ESPERAMOS EN</p>
+      <h2 class="ltitle puff xl" id="lTitle">Tacna</h2>
+      <div class="info">
+        <div class="ic"><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg></span><div><small>Dirección</small><b>Av. Bolognesi 123, Tacna</b><span class="s">Dirección de ejemplo</span></div></div>
+        <div class="ic"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Horario <span class="state" id="state">Cargando</span></small><b>Lunes a viernes, 9:00 a. m. – 7:00 p. m.</b><span class="s">Sábados, 9:00 a. m. – 1:00 p. m. · Domingo cerrado</span></div></div>
+        <div class="ic"><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.500-4.700-9.500-9.200C.9 8 3 4.500 6.500 4.500c2.200 0 3.800 1.200 5.500 3.200 1.700-2 3.300-3.200 5.500-3.200C21 4.500 23.100 8 21.500 11.800 19.500 16.300 12 21 12 21z" style="color:#e4533f"/></svg></span><div><small>Síguenos</small><div class="soc"><a href="#" aria-label="Instagram (enlace de ejemplo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r="1" fill="currentColor"/></svg>Instagram</a><a href="#" aria-label="Facebook (enlace de ejemplo)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.500c0-.8.200-1.200 1.300-1.200H17V2h-2.700C11.200 2 10 3.800 10 6.200V8H7.500v3.300H10V22h4V11.300h2.700L17 8z"/></svg>Facebook</a></div></div></div>
+      </div>
+      <div class="lbtn">
+        <a class="btn sand" href="https://www.google.com/maps/search/?api=1&query=Tacna%2C+Peru" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg>Cómo llegar</a>
+        <a class="btn wa" href="#cita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Reserva con nosotros</a>
+      </div>
+    </div>
+    <div class="mapw">
+      <svg class="muela perch" viewBox="0 0 100 140" aria-hidden="true"><use href="#muela"/></svg>
+      <h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg>Encuéntranos aquí</h3>
+      <div class="map" id="map"><iframe title="Mapa de Tacna" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="https://www.google.com/maps?q=Tacna%2C%20Peru&amp;output=embed"></iframe>
+        <button class="maptap" id="mapBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5l5 1a2 2 0 0 1 1.700 2.200L19 19a3 3 0 0 1-3 2h-4a3 3 0 0 1-2.400-1.200L5 15"/></svg>Toca aquí para ver el mapa</button></div>
     </div>
   </div>
-</div></section>
+  <p class="foot">© <span id="y"></span> Lud · Sitio de demostración: datos de contacto y precios de ejemplo.</p>
+</section>
+</main>
 
-<!-- 4. LIMPIEZA -->
-<section class="scene n" id="limp" style="height:200vh;--sbg:#d3dce0"><div class="pin stack">
-  <div class="col">
-    <h2 class="big">Limpieza</h2>
-    <div class="side">
-      <p>Retiramos el sarro y la placa que el cepillo no alcanza, y pulimos. Para todos, aunque no te duela nada.</p>
-      <div class="ba"><span>Antes</span><i><b data-bar></b></i><span>Después</span></div>
-      <dl class="specs"><div><dt>Precio</dt><dd>Desde S/ 80</dd></div><div><dt>Duración</dt><dd>40 minutos</dd></div><div><dt>Citas</dt><dd>1</dd></div></dl>
-      <a class="lnk" data-wa="Hola, quiero consultar por una limpieza" href="#cita">Consultar por limpieza</a>
-    </div>
-  </div>
-</div></section>
-
-<div class="after">
-
-<section class="film" id="film" style="height:170vh"><div class="stage">
-  <div class="vidwrap" id="vidwrap">
-    <video id="v1" autoplay muted loop playsinline preload="auto" aria-label="Animación: los dientes se alinean con el arco de ortodoncia"><source src="media/inicio.mp4" type="video/mp4"></video>
-    <div class="vidtext" id="vidtext">
-      <h2 class="vt-h">Tu sonrisa, alineada con precisión.</h2>
-      <div class="vt-b"><a class="btn btn-white" href="#cita">Reservar primera consulta</a><div class="cue" aria-hidden="true"><i></i>Desliza</div></div>
-    </div>
-  </div>
-</div></section>
-
-
-<div class="marquee" aria-hidden="true"><div>
-  <span>Ortodoncia</span><span>Alineadores</span><span>Limpieza</span><span>Retenedores</span><span>Lud</span>
-  <span>Ortodoncia</span><span>Alineadores</span><span>Limpieza</span><span>Retenedores</span><span>Lud</span>
-</div></div>
-
-<section id="statement"><div class="wrap">
-  <p id="stText">Cada sonrisa es distinta, y tu plan también. Escaneamos, simulamos el resultado y te damos el precio antes de empezar.</p>
-</div></section>
-
-<section class="tt-sec" id="tratamientos"><div class="wrap">
-  <h2 class="rv">Todos los tratamientos</h2>
-  <p class="lead rv" style="margin-top:14px">Duración media que vemos en consulta. El diagnóstico define la definitiva.</p>
-  <div class="tt rv" role="list">
-    <div class="tr" role="listitem"><span class="n">01</span><h3>Alineadores invisibles</h3><p>Férulas cambiadas cada 7 a 14 días. Se usan 22 horas al día.</p><span class="d">12 a 18 meses<small>casos leves y moderados</small></span><span class="d r">Desde S/ 220<small>al mes</small></span><a class="btn btn-ghost pick" data-sel="Alineadores invisibles" href="#cita">Reservar</a></div>
-    <div class="tr" role="listitem"><span class="n">02</span><h3>Brackets estéticos</h3><p>Zafiro o cerámica del color del diente. Para apiñamiento severo.</p><span class="d">14 a 24 meses<small>todos los casos</small></span><span class="d r">Desde S/ 190<small>al mes</small></span><a class="btn btn-ghost pick" data-sel="Ortodoncia con brackets" href="#cita">Reservar</a></div>
-    <div class="tr" role="listitem"><span class="n">03</span><h3>Brackets metálicos</h3><p>La opción más económica y más probada. Con ligas de color.</p><span class="d">14 a 24 meses<small>todos los casos</small></span><span class="d r">Desde S/ 150<small>al mes</small></span><a class="btn btn-ghost pick" data-sel="Ortodoncia con brackets" href="#cita">Reservar</a></div>
-    <div class="tr" role="listitem"><span class="n">04</span><h3>Ortodoncia infantil</h3><p>Aparatos que guían el crecimiento del maxilar para evitar extracciones.</p><span class="d">6 a 12 meses<small>desde los 6 años</small></span><span class="d r">Desde S/ 120<small>al mes</small></span><a class="btn btn-ghost pick" data-sel="Ortodoncia infantil" href="#cita">Reservar</a></div>
-    <div class="tr" role="listitem"><span class="n">05</span><h3>Retenedores</h3><p>Fijos o removibles, hechos sobre tu escáner. Mantienen el resultado.</p><span class="d">Controles anuales<small>incluidos el primer año</small></span><span class="d r">Desde S/ 180<small>el par</small></span><a class="btn btn-ghost pick" data-sel="Aún no lo sé" href="#cita">Consultar</a></div>
-  </div>
-  <p class="note">Precios de ejemplo. Sustitúyelos por los reales antes de publicar.</p>
-</div></section>
-
-<section class="bite"><div class="wrap">
-  <h2 class="rv">Qué corregimos en tu mordida</h2>
-  <p class="lead rv" style="margin-top:14px">Clasificamos tu oclusión según la relación entre molares superiores e inferiores. Cada clase pide una mecánica distinta.</p>
-  <div class="bite-grid rv">
-    <div><h3>Clase I</h3><em>Molares en relación normal</em><p>Suele haber apiñamiento o espacios entre dientes. Es el caso más frecuente y el más predecible.</p></div>
-    <div><h3>Clase II</h3><em>Resalte (overjet) aumentado</em><p>Los dientes superiores quedan por delante. Puede requerir aparatos de avance mandibular.</p></div>
-    <div><h3>Clase III</h3><em>Mordida cruzada anterior</em><p>Los dientes inferiores quedan por delante. Conviene tratarla de forma temprana en niños.</p></div>
-  </div>
-</div></section>
-
-<section id="proceso"><div class="wrap">
-  <h2 class="rv">Cuatro etapas, sin sorpresas</h2>
-  <p class="lead rv" style="color:#b8c4cc;margin-top:14px">Sabrás qué viene en cada visita y cuánto cuesta desde el primer día.</p>
-  <div class="proc">
-    <div class="steps" id="steps">
-      <div class="step on"><b>01</b><h3>Diagnóstico</h3><p>Escáner 3D, fotografías y radiografía panorámica digital. Sin moldes incómodos.</p></div>
-      <div class="step"><b>02</b><h3>Plan</h3><p>Simulación del resultado, duración estimada y presupuesto cerrado.</p></div>
-      <div class="step"><b>03</b><h3>Tratamiento</h3><p>Controles cortos cada 4 a 6 semanas y seguimiento por WhatsApp.</p></div>
-      <div class="step"><b>04</b><h3>Retención</h3><p>Retenedores a medida para que la sonrisa no se mueva.</p></div>
-    </div>
-    <div class="phone"><video id="v2" autoplay muted loop playsinline preload="metadata" aria-label="Animación de los tres pasos del tratamiento"><source src="media/pasos-vertical.mp4" type="video/mp4"></video></div>
-  </div>
-</div></section>
-
-
-
-<section class="reviews" id="opiniones"><div class="wrap">
-  <h2 class="rv">Lo que cuentan nuestros pacientes</h2>
-  <div class="quotes">
-    <blockquote class="quote rv"><p>Terminé los alineadores en 11 meses y casi nadie notó que los llevaba.</p><cite>Camila R., 29 años</cite></blockquote>
-    <blockquote class="quote rv"><p>Mi hijo llegó con miedo y salió pidiendo la siguiente cita.</p><cite>Jorge M., padre de Mateo</cite></blockquote>
-    <blockquote class="quote rv"><p>El presupuesto fue claro desde el primer día. No hubo costos extra.</p><cite>Lucía P., 34 años</cite></blockquote>
-  </div>
-  <p class="note">Testimonios de ejemplo. Sustitúyelos por opiniones reales antes de publicar.</p>
-</div></section>
-
-<section id="faq"><div class="wrap faq">
-  <h2 class="rv">Preguntas frecuentes</h2>
-  <details><summary>¿Duele la ortodoncia?</summary><p>Hay una molestia leve durante 2 o 3 días después de cada ajuste. Se controla con un analgésico común.</p></details>
-  <details><summary>¿Hay edad máxima para empezar?</summary><p>No. Se puede corregir a cualquier edad si las encías y el hueso están sanos.</p></details>
-  <details><summary>¿La primera consulta tiene costo?</summary><p>No. Incluye diagnóstico digital y la explicación de tus opciones.</p></details>
-  <details><summary>¿Puedo pagar en cuotas?</summary><p>Sí. Dividimos el tratamiento en cuotas mensuales sin interés.</p></details>
-</div></section>
-
-<section id="cita"><div class="wrap book">
-  <div class="rv">
-    <h2>Reserva tu primera consulta</h2>
-    <p class="lead" style="margin-top:14px">Elige día y hora. Te confirmamos por WhatsApp en menos de una hora dentro del horario de atención.</p>
-    <ul class="info">
-      <li><b>Av. Bolognesi 123, Tacna</b><small>Tacna, Perú</small></li>
-      <li><b>Lunes a viernes, 9:00 a 19:00</b><small>Sábados, 9:00 a 13:00</small></li>
-      <li><b>+51 999 999 999</b><small>Llamadas y WhatsApp</small></li>
-    </ul>
-  </div>
-  <form id="f" novalidate class="rv">
-    <div class="f"><label for="n">Nombre completo</label><input id="n" autocomplete="name" placeholder="María Pérez"><div class="err">Escribe tu nombre completo.</div></div>
-    <div class="row2">
-      <div class="f"><label for="t">Teléfono</label><input id="t" type="tel" autocomplete="tel" placeholder="999 999 999"><div class="err">Escribe un teléfono de al menos 7 dígitos.</div></div>
-      <div class="f"><label for="s">Tratamiento</label>
-        <select id="s"><option value="">Selecciona uno</option><option>Ortodoncia con brackets</option><option>Alineadores invisibles</option><option>Limpieza dental</option><option>Ortodoncia infantil</option><option>Segunda opinión</option><option>Aún no lo sé</option></select>
-        <div class="err">Selecciona un tratamiento.</div></div>
-    </div>
-    <div class="f"><label for="d">Fecha</label><input id="d" type="date"><div class="err">Elige un día de lunes a sábado.</div></div>
-    <div class="f"><span class="lab">Hora</span><div class="slots" id="slots" role="group" aria-label="Horas disponibles"></div><div class="err">Elige una hora.</div></div>
-    <button class="btn btn-primary" style="width:100%" type="submit">Enviar solicitud por WhatsApp</button>
-    <div class="ok" id="ok" role="status">Se abrió WhatsApp con los datos de tu cita. Si no se abrió, <a id="wa" target="_blank" rel="noopener">ábrelo aquí</a>.</div>
-  </form>
-</div></section>
-
-<footer><div class="wrap">© <span id="y"></span> Lud. Sitio de demostración: datos de contacto, precios y testimonios de ejemplo.</div></footer>
-
+<!-- barra de consulta -->
+<div class="cart" id="cart" role="region" aria-label="Tratamientos elegidos">
+  <svg class="muela pet" viewBox="0 0 100 140" aria-hidden="true"><use href="#muela"/></svg>
+  <span class="tagname" id="cartTag"></span>
+  <span><span class="n" id="cartN">1</span> <span id="cartW">tratamiento</span></span>
+  <button class="btn sand" id="cartGo" type="button">Reservar consulta</button>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const cl=x=>Math.max(0,Math.min(1,x));
-const sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
-const ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
-const lerp=(a,b,t)=>a+(b-a)*t;
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const root=document.documentElement;
-root.classList.add("js");
-if(RM){root.classList.add("rm","flat");$$("video").forEach(v=>{v.removeAttribute("autoplay");v.pause();v.controls=true})}
-$("#y").textContent=new Date().getFullYear();
 const WA_NUMBER="51999999999"; // número real con código de país, sin +
-$("#waFab").href="https://wa.me/"+WA_NUMBER;
-$("#waBar").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("Hola, quiero consultar por ortodoncia");
-$$("[data-wa]").forEach(a=>{a.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+const waUrl=t=>"https://wa.me/"+WA_NUMBER+(t?"?text="+encodeURIComponent(t):"");
+$("#heroWa").href=waUrl("Hola, quiero consultar por ortodoncia");
+$("#y").textContent=new Date().getFullYear();
 
-/* =====================  DENTADURA 3D  ===================== */
-const GL=(function(){
-  if(RM||typeof THREE==="undefined")return null;
-  let ren;try{ren=new THREE.WebGLRenderer({canvas:$("#gl"),antialias:true,alpha:true})}catch(e){return null}
-  ren.setPixelRatio(Math.min(devicePixelRatio,1.75));
-  ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=.95;
-  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,0,24);
-  scene.add(new THREE.HemisphereLight(0xffffff,0x8a5a50,.7));
-  const key=new THREE.DirectionalLight(0xfff1e6,1.25);key.position.set(-6,10,12);scene.add(key);
-  const fill=new THREE.DirectionalLight(0xcfe0ff,.5);fill.position.set(8,-2,8);scene.add(fill);
-  const rim=new THREE.PointLight(0xffffff,.7,60);rim.position.set(0,6,-8);scene.add(rim);
-
-  const mTooth=new THREE.MeshPhysicalMaterial({color:0xfaf6f0,roughness:.34,clearcoat:.7,clearcoatRoughness:.28,sheen:.5,sheenRoughness:.5,sheenColor:new THREE.Color(0xfff1e2)});
-  const mGum=new THREE.MeshPhysicalMaterial({color:0xb5463f,roughness:.5,clearcoat:.4,clearcoatRoughness:.38});
-  const mMetal=new THREE.MeshStandardMaterial({color:0xd7dbe6,metalness:.85,roughness:.28});
-  const mWire=new THREE.MeshStandardMaterial({color:0xe9ecf4,metalness:.9,roughness:.22});
-  const mShell=new THREE.MeshPhysicalMaterial({color:0xcdeeff,roughness:.05,clearcoat:1,transparent:true,opacity:0,depthWrite:false});
-  const mPlaq=new THREE.MeshStandardMaterial({color:0xe2c36f,roughness:.55});
-
-  /* geometría procedural de cada tipo de diente */
-  function toothGeo(type){
-    const g=new THREE.SphereGeometry(1,40,30),p=g.attributes.position;
-    for(let i=0;i<p.count;i++){
-      let x=p.getX(i),y=p.getY(i),z=p.getZ(i);
-      if(type==="inc"){
-        z*=1-.5*sm(-.25,.9,y);
-        if(y>.5)y=.5+(y-.5)*.3;
-        x*=1+.05*sm(.2,.9,y);
-      }else if(type==="can"){
-        const c=Math.max(0,1-(x*x+z*z)*1.7);
-        y+=.2*c*sm(0,.9,y);z*=.85;
-      }else if(type==="pre"){
-        const c=Math.max(0,1-Math.pow((Math.abs(x)-.45)*3,2)-z*z*2);
-        if(y>.55)y=.55+(y-.55)*.4+.26*c;
-      }else{
-        if(y>.58)y=.58+.16*(Math.cos(x*5.5)*Math.cos(z*5.5)*.5+.5);
-        x*=1+.06*sm(-.5,.4,y);
-      }
-      p.setXYZ(i,x,y,z);
-    }
-    g.computeVertexNormals();return g;
-  }
-  const GEO={inc:toothGeo("inc"),can:toothGeo("can"),pre:toothGeo("pre"),mol:toothGeo("mol")};
-  const DEF=[["inc",.46,.98,.34],["inc",.38,.92,.32],["can",.42,.9,.42],["pre",.36,.8,.44],["pre",.36,.76,.46],["mol",.52,.7,.54],["mol",.5,.66,.52]];
-
-  /* posiciones sobre una parábola: la boca se abre hacia -z */
-  const K=.17,pivot=new THREE.Group(),arch=new THREE.Group();
-  pivot.position.set(0,-.6,1.7);pivot.add(arch);
-  const rootG=new THREE.Group();rootG.add(pivot);scene.add(rootG);
-  function xAtArc(s){let x=0,acc=0,dx=.002;while(acc<s&&x<12){const dz=2*K*x*dx;acc+=Math.sqrt(dx*dx+dz*dz);x+=dx}return x}
-  let seed=7;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-  const teeth=[];
-  [1,-1].forEach(side=>{
-    let s=.02;
-    DEF.forEach((d,i)=>{
-      const w=d[1]*2*.98,sc=s+w/2;s+=w;
-      const x=side*xAtArc(sc),z=-K*x*x,th=Math.atan(2*K*x);
-      const g=new THREE.Group();g.rotation.order="YXZ";
-      const crown=new THREE.Mesh(GEO[d[0]],mTooth);crown.scale.set(d[1],d[2],d[3]);crown.position.y=.55;g.add(crown);
-      const shell=new THREE.Mesh(GEO[d[0]],mShell);shell.scale.set(d[1]*1.1,d[2]*1.08,d[3]*1.12);shell.position.y=.55;shell.visible=false;g.add(shell);
-      const br=new THREE.Mesh(new THREE.BoxGeometry(.34,.28,.12),mMetal);br.position.set(0,.62,d[3]*.93+.05);br.visible=false;g.add(br);
-      const front=Math.max(.35,1-i/5);
-      teeth.push({g,crown,shell,br,d,bx:x,bz:z,th,
-        dt:(rnd()-.5)*.5*front,dn:(rnd()-.35)*.7*front,
-        ry:(rnd()-.5)*1.1*front,rx:(rnd()-.5)*.35*front,rz:(rnd()-.5)*.5*front});
-      arch.add(g);
-    });
-  });
-  teeth.sort((a,b)=>a.bx-b.bx);
-  /* encía */
-  const gp=[];for(let k=0;k<=24;k++){const x=lerp(teeth[0].bx-.5,teeth[13].bx+.5,k/24);gp.push(new THREE.Vector3(x,-.62,-K*x*x))}
-  const gumCurve=new THREE.CatmullRomCurve3(gp);
-  const gum=new THREE.Mesh(new THREE.TubeGeometry(gumCurve,160,.74,28,false),mGum);gum.scale.y=.8;arch.add(gum);
-  [gp[0],gp[24]].forEach(v=>{const c=new THREE.Mesh(new THREE.SphereGeometry(.74,28,20),mGum);c.position.copy(v);c.scale.y=.8;arch.add(c)});
-  /* arco de ortodoncia */
-  const wire=new THREE.Mesh(new THREE.BufferGeometry(),mWire);wire.visible=false;arch.add(wire);
-  const tmp=new THREE.Vector3();
-  function updateWire(amt){
-    const pts=teeth.map(t=>tmp.set(0,.62,t.d[3]*.93+.12).clone().applyQuaternion(t.g.quaternion).add(t.g.position));
-    wire.geometry.dispose();wire.geometry=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),180,.045*amt,6,false);
-  }
-  /* placa */
-  const NB=14*16,blobs=[];
-  teeth.forEach((t,ti)=>{for(let k=0;k<16;k++){
-    let nx=rnd()*2-1,ny=rnd()*1.1-.15,nz=rnd()*2-1;const l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;
-    blobs.push({ti,lp:new THREE.Vector3(nx*t.d[1]*.98,.55+ny*t.d[2]*.98,nz*t.d[3]*.98),r:.07+rnd()*.12,th:rnd()*.85});
-  }});
-  const plaque=new THREE.InstancedMesh(new THREE.SphereGeometry(1,10,8),mPlaq,NB);plaque.visible=false;arch.add(plaque);
-  const dm=new THREE.Object3D(),mm=new THREE.Matrix4();
-  function updatePlaque(amt){
-    blobs.forEach((b,i)=>{
-      const v=cl((amt-b.th)/.15),t=teeth[b.ti];
-      dm.position.copy(b.lp);dm.scale.set(b.r*v,b.r*v*.55,b.r*v);dm.updateMatrix();
-      mm.copy(t.g.matrix).multiply(dm.matrix);plaque.setMatrixAt(i,mm);
-    });
-    plaque.instanceMatrix.needsUpdate=true;
-  }
-  function size(){ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
-  size();
-  return{
-    size,
-    draw(s){
-      const c=s.crook;
-      teeth.forEach(t=>{
-        const ct=Math.cos(t.th),st=Math.sin(t.th);
-        t.g.position.set(t.bx+ct*t.dt*c+st*t.dn*c,.05,t.bz-st*t.dt*c+ct*t.dn*c);
-        t.g.rotation.set(t.rx*c,t.th+t.ry*c,t.rz*c);
-        t.g.updateMatrix();
-        t.br.visible=s.brackets>.02;t.br.scale.setScalar(Math.max(.01,s.brackets));
-        t.shell.visible=s.aligner>.02;
-      });
-      mShell.opacity=.32*s.aligner;
-      wire.visible=s.brackets>.02;if(wire.visible)updateWire(s.brackets);
-      plaque.visible=s.plaque>.01;if(plaque.visible)updatePlaque(s.plaque);
-      rootG.position.set(s.px,s.py,s.pz);rootG.rotation.set(s.rx,s.ry,s.rz);rootG.scale.setScalar(s.s);
-      ren.domElement.style.opacity=s.a;
-      if(s.a>.01)ren.render(scene,cam);
-    }
-  };
-})();
-if(!GL)root.classList.add("flat");
-
-/* ---------- escenas: fotogramas clave ---------- */
-const PAPER=[245,241,234];
-const PI=Math.PI;
-const mob=()=>innerWidth/innerHeight<.95;
-const base={px:0,py:0,pz:0,rx:0,ry:0,rz:0,s:1.8,crook:0,plaque:0,brackets:0,aligner:0,a:1,bg:[236,229,216]};
-const K=(o)=>Object.assign({},base,o);
-const SC=[
-  {start:K({py:-.2,rx:1.0,s:1.65}),end:K({py:-.2,rx:1.0,s:1.65})},
-  {start:K({py:1.9,rx:.3,ry:-.35,rz:PI,s:1.85,crook:1,brackets:1,bg:[29,78,107]}),end:K({py:1.9,rx:.3,ry:.35,rz:PI,s:1.85,crook:0,brackets:1,bg:[29,78,107]})},
-  {start:K({px:-4.9,py:-.3,rx:.6,ry:.7,s:1.5,crook:1,aligner:1,bg:[47,107,94]}),end:K({px:-4.9,py:-.3,rx:.6,ry:.05,s:1.5,crook:0,aligner:1,bg:[47,107,94]})},
-  {start:K({px:5.0,py:-.2,rx:1.15,ry:0,s:1.45,plaque:1,bg:[211,220,224]}),end:K({px:5.0,py:-.2,rx:1.15,ry:0,s:1.45,plaque:0,bg:[211,220,224]})}
+/* ---------- datos de la carta (precios de ejemplo) ---------- */
+const MENU=[
+ {tab:"Brackets",groups:[
+  {t:"Plan completo",items:[
+   {id:"plan",n:"Plan brackets completo",d:"Diagnóstico, aparatos, controles mensuales y retenedores.",p:"S/ 150",u:"al mes",b:"Recomendado"}]},
+  {t:"Por tipo de aparato",items:[
+   {id:"met",n:"Brackets metálicos",d:"La opción más económica y más probada. Con ligas de color.",p:"S/ 150",u:"al mes"},
+   {id:"est",n:"Brackets estéticos",d:"Zafiro o cerámica del color del diente. Para apiñamiento severo.",p:"S/ 190",u:"al mes"}]}]},
+ {tab:"Alineadores",groups:[
+  {t:"Invisibles",items:[
+   {id:"ali",n:"Alineadores invisibles",d:"Férulas transparentes cambiadas cada 7 a 14 días. Se usan 22 horas al día.",p:"S/ 220",u:"al mes",b:"Recomendado"}]},
+  {t:"Después del tratamiento",items:[
+   {id:"ret",n:"Retenedores",d:"Fijos o removibles, hechos sobre tu escáner. Mantienen el resultado.",p:"S/ 180",u:"el par"}]}]},
+ {tab:"Limpieza",groups:[
+  {t:"Limpieza",items:[
+   {id:"lim",n:"Limpieza dental",d:"Retiramos sarro y placa, y pulimos. 40 minutos, una sola cita.",p:"S/ 80",u:"por sesión"}]},
+  {t:"Primera consulta",items:[
+   {id:"con",n:"Diagnóstico digital",d:"Escáner 3D, fotografías y explicación de tus opciones.",p:"Sin costo",u:"",free:true}]}]},
+ {tab:"Niños",groups:[
+  {t:"Desde los 6 años",items:[
+   {id:"inf",n:"Ortodoncia infantil",d:"Aparatos que guían el crecimiento del maxilar para evitar extracciones.",p:"S/ 120",u:"al mes",b:"Recomendado"},
+   {id:"rev",n:"Primera revisión infantil",d:"Revisamos cómo crecen los dientes y la mordida.",p:"Sin costo",u:"",free:true}]}]}
 ];
-const EXIT=K({px:5.0,py:-16,rx:1.15,s:1.45,a:0,bg:PAPER});
-function adapt(k){
-  if(!mob())return k;
-  const o=Object.assign({},k);o.px=0;o.py=k.py+3.6;o.s=k.s*.6;return o;
-}
-function mix(a,b,t){
-  const o={};for(const k in a){o[k]=Array.isArray(a[k])?a[k].map((v,i)=>lerp(v,b[k][i],t)):lerp(a[k],b[k],t)}return o;
-}
-const scs=[$("#hero"),$("#orto"),$("#alin"),$("#limp")];
-let L=[],FL={top:0,h:1};
-function measure(){const sy=scrollY;L=scs.map(e=>{const b=e.getBoundingClientRect();return{top:b.top+sy,h:b.height}});const fb=$("#film").getBoundingClientRect();FL={top:fb.top+sy,h:fb.height}}
-function stateAt(y){
-  const vh=innerHeight;let i=0;
-  while(i<scs.length&&y>=L[i].top+L[i].h)i++;
-  if(i>=scs.length)return{s:adapt(EXIT),i:scs.length-1,p:1,u:1};
-  const bot=L[i].top+L[i].h,p=cl((y-L[i].top)/Math.max(1,L[i].h-vh));
-  const A=SC[i],nx=i+1<SC.length?SC[i+1].start:EXIT,t0=bot-vh;
-  if(y>=t0){const u=sm(0,1,(y-t0)/vh);return{s:mix(adapt(A.end),adapt(nx),u),i,p:1,u}}
-  return{s:mix(adapt(A.start),adapt(A.end),p),i,p,u:0};
-}
-
-/* ---------- elementos de la página ---------- */
-const prog=$("#prog"),navLinks=$$(".links a").map(a=>[a,$(a.getAttribute("href"))]).filter(x=>x[1]);
-const nav=$("#nav"),vw=$("#vidwrap"),vt=$("#vidtext"),h0=$("#h0"),wm=$("#wm");
-const bars=$$("[data-bar]"),stSec=$("#statement"),stText=$("#stText");
-stText.innerHTML=stText.textContent.split(" ").map(w=>`<span class="w">${w}</span>`).join(" ");
-const words=$$("#statement .w"),stepEls=$$(".step");
-let tick=false;
-function frame(){
-  tick=false;
-  const y=scrollY;
-  nav.classList.add("solid");
-  prog.style.transform="scaleX("+cl(y/Math.max(1,document.documentElement.scrollHeight-innerHeight))+")";
-  navLinks.forEach(([a,el])=>{const r=el.getBoundingClientRect();a.classList.toggle("act",r.top<=innerHeight*.5&&r.bottom>innerHeight*.5)});
-  if(root.classList.contains("flat"))return;
-  const st=stateAt(y);
-  /* video a pantalla completa: entra desde un marco redondeado */
-  const fp=cl((y-FL.top)/Math.max(1,FL.h-innerHeight));
-  const k=1-ease(fp/.3);
-  vw.style.transform=`scale(${1-.16*k})`;
-  vw.style.borderRadius=(46*k)+"px";
-  const vo=ease((fp-.12)/.2);vt.style.opacity=vo;vt.style.transform=`translateY(${(1-vo)*30}px)`;
-  /* nombre gigante: sale hacia arriba al pasar a Ortodoncia */
-  const leave=st.i===0?st.u:1;
-  wm.style.opacity=(1-sm(0,.8,leave))*(st.i===0?1:0);
-  wm.style.transform=`translateX(-50%) translateY(${-leave*30}vh)`;
-  /* color de fondo y dentadura */
-  const b=st.s.bg;document.body.style.backgroundColor=`rgb(${b[0]|0},${b[1]|0},${b[2]|0})`;
-  if(GL)GL.draw(st.s);
-  bars.forEach((el,j)=>{el.style.width=((j+1===st.i?st.p:(j+1<st.i?1:0))*100)+"%"});
-  /* frase iluminada */
-  const sb=stSec.getBoundingClientRect(),sp=cl((innerHeight*.85-sb.top)/(sb.height+innerHeight*.25));
-  words.forEach((w,j)=>{w.style.opacity=.16+.84*cl(sp*1.25*words.length-j)});
-  /* paso activo del proceso */
-  let best=0,bd=1e9;
-  stepEls.forEach((s,j)=>{const r=s.getBoundingClientRect();const dd=Math.abs(r.top+r.height/2-innerHeight/2);if(dd<bd){bd=dd;best=j}});
-  stepEls.forEach((s,j)=>s.classList.toggle("on",j===best));
-}
-function req(){if(!tick){tick=true;requestAnimationFrame(frame)}}
-function relayout(){measure();if(GL)GL.size();req()}
-addEventListener("scroll",req,{passive:true});
-addEventListener("resize",relayout);
-addEventListener("load",relayout);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relayout);
-measure();frame();
-
-/* aparición suave */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
-$$(".rv").forEach(el=>io.observe(el));
-
-/* contadores */
-if(!RM){
-  const co=new IntersectionObserver(es=>es.forEach(e=>{
-    if(!e.isIntersecting)return;co.unobserve(e.target);
-    const el=e.target,to=+el.dataset.to,dec=+(el.dataset.dec||0),suf=el.dataset.suf||"";
-    const t0=performance.now(),dur=1400;
-    (function s(t){const q=ease((t-t0)/dur);el.textContent=(to*q).toLocaleString("es-PE",{minimumFractionDigits:dec,maximumFractionDigits:dec})+(q>=1?suf:"");if(q<1)requestAnimationFrame(s)})(t0);
-  }),{threshold:.6});
-  $$("[data-to]").forEach(el=>co.observe(el));
+const SEL={}; // id -> nombre
+const doodleCls=["d1","d2","d3"];
+const PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg>';
+const HAND='<svg class="tap" viewBox="0 0 24 24" fill="#fff" stroke="#2a1a1a" stroke-width="1.600" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5l5 1a2 2 0 0 1 1.700 2.200L19 19a3 3 0 0 1-3 2h-4a3 3 0 0 1-2.400-1.200L5 15l1.400-1.300A2 2 0 0 1 9 14z"/></svg>';
+const tabs=$("#tabs"),panels=$("#panels");
+let first=true;
+MENU.forEach((m,i)=>{
+  const tb=document.createElement("button");
+  tb.className="tab";tb.type="button";tb.role="tab";tb.id="tab"+i;tb.setAttribute("aria-controls","pan"+i);tb.setAttribute("aria-selected",i===0);tb.tabIndex=i===0?0:-1;tb.textContent=m.tab;
+  tabs.appendChild(tb);
+  const pn=document.createElement("div");
+  pn.className="panel"+(i===0?" on":"");pn.id="pan"+i;pn.role="tabpanel";pn.setAttribute("aria-labelledby","tab"+i);
+  m.groups.forEach(g=>{
+    const c=document.createElement("div");c.className="card";
+    c.innerHTML="<h3>"+g.t+"</h3>"+g.items.map(it=>
+      '<div class="row'+(it.free?" free":"")+'">'+
+        '<div>'+(it.b?'<span class="badge">'+it.b+'</span>':"")+'<h4>'+it.n+'</h4><p>'+it.d+'</p></div>'+
+        '<div class="price">'+it.p+(it.u?'<small>'+it.u+'</small>':"")+'</div>'+
+        '<button class="pick" type="button" data-id="'+it.id+'" data-n="'+it.n+'" aria-pressed="false">'+PLUS+'<span>Elegir</span>'+(first?HAND:"")+'</button>'+
+      '</div>').join("");
+    first=false;
+    pn.appendChild(c);
+  });
+  panels.appendChild(pn);
+  tb.addEventListener("click",()=>selTab(i));
+  tb.addEventListener("keydown",e=>{
+    if(e.key==="ArrowRight")selTab((i+1)%MENU.length,true);
+    if(e.key==="ArrowLeft")selTab((i-1+MENU.length)%MENU.length,true);
+  });
+});
+function selTab(i,focus){
+  $$(".tab").forEach((t,j)=>{t.setAttribute("aria-selected",j===i);t.tabIndex=j===i?0:-1;if(focus&&j===i)t.focus()});
+  $$(".panel").forEach((p,j)=>p.classList.toggle("on",j===i));
 }
 
-$$(".pick").forEach(b=>b.addEventListener("click",()=>{$("#s").value=b.dataset.sel}));
+/* ---------- barra de consulta ---------- */
+var heroVis=true,locVis=false;
+const cart=$("#cart"),cartN=$("#cartN"),cartW=$("#cartW"),cartTag=$("#cartTag");
+function saved(){try{return JSON.parse(localStorage.getItem("lud_sel")||"{}")}catch(e){return{}}}
+function persist(){try{localStorage.setItem("lud_sel",JSON.stringify(SEL))}catch(e){}}
+function paint(){
+  $$(".pick").forEach(b=>{
+    const on=!!SEL[b.dataset.id];
+    b.setAttribute("aria-pressed",on);
+    b.innerHTML=(on?CHECK:PLUS)+"<span>"+(on?"Elegido":"Elegir")+"</span>"+(on||b.dataset.hand==="0"?"":(b.dataset.id===MENU[0].groups[0].items[0].id?HAND:""));
+  });
+  const n=Object.keys(SEL).length;
+  cart.classList.toggle("on",n>0);
+  cartN.textContent=n;cartW.textContent=n===1?"tratamiento":"tratamientos";
+  syncPeeker();
+}
+function bumpCart(name){
+  cartN.classList.remove("bump");void cartN.offsetWidth;cartN.classList.add("bump");
+  if(name){cartTag.textContent=name;cartTag.style.display="block";clearTimeout(bumpCart.t);bumpCart.t=setTimeout(()=>cartTag.style.display="none",2200)}
+}
+panels.addEventListener("click",e=>{
+  const b=e.target.closest(".pick");if(!b)return;
+  const id=b.dataset.id;
+  if(SEL[id]){delete SEL[id]}else{SEL[id]=b.dataset.n}
+  persist();paint();bumpCart(SEL[id]);
+});
+Object.assign(SEL,saved());
+paint();
+cart.querySelector("#cartGo").addEventListener("click",()=>{
+  const list=Object.values(SEL);
+  const sel=$("#s");
+  if(list.length){const m=[...sel.options].find(o=>o.text===list[0]);if(m)sel.value=m.value}
+  $("#cita").scrollIntoView({behavior:RM?"auto":"smooth"});
+});
+
+/* ---------- animación de entrada ---------- */
+const hero=$("#inicio"),sign=$("#sign");
+function intro(){
+  document.body.classList.add("go");
+  if(RM){sign.classList.add("set");return}
+  setTimeout(()=>{hero.classList.add("quake")},760);
+  setTimeout(()=>{hero.classList.remove("quake")},1250);
+  sign.addEventListener("animationend",e=>{if(e.animationName==="slam")sign.classList.add("set")});
+}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(intro));
+
+/* títulos inflados al entrar */
+new IntersectionObserver((es,io)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.4}).observe($("#tTitle"));
+const lt=$("#lTitle");lt.style.opacity=0;
+new IntersectionObserver((es,io)=>es.forEach(e=>{if(e.isIntersecting){lt.style.animation="pop 700ms cubic-bezier(.2,1.5,.4,1) forwards";io.unobserve(e.target)}}),{threshold:.4}).observe(lt);
+if(RM){$("#tTitle").style.opacity=1;lt.style.opacity=1;lt.style.animation="none"}
+
+/* mascota lateral: se asoma entre la portada y la ubicación */
+function syncPeeker(){$("#peeker").classList.toggle("hide",heroVis||locVis||cart.classList.contains("on"))}
+new IntersectionObserver(es=>es.forEach(e=>{if(e.target===hero)heroVis=e.intersectionRatio>.35;else locVis=e.intersectionRatio>.2;syncPeeker()}),{threshold:[0,.2,.35,.6]}).observe(hero);
+new IntersectionObserver(es=>es.forEach(e=>{locVis=e.intersectionRatio>.2;syncPeeker()}),{threshold:[0,.2,.5]}).observe($("#ubicacion"));
+syncPeeker();
+
+/* dibujos de fondo con parallax suave */
+const dd=$$("#doodles i");let tk=false;
+function par(){tk=false;const sec=$("#tratamientos").getBoundingClientRect();const off=-sec.top;dd.forEach(i=>{i.style.transform="translateY("+(off*(+i.dataset.s))+"px)"})}
+if(!RM){addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(par)}},{passive:true});par()}
+
+/* ---------- ubicación: horario y mapa ---------- */
+function horario(){
+  const now=new Date(),d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  const S={1:[9,19],2:[9,19],3:[9,19],4:[9,19],5:[9,19],6:[9,13]};
+  const nombre=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  const el=$("#state");
+  if(S[d]&&h>=S[d][0]&&h<S[d][1]){el.className="state open";el.textContent="Abierto ahora";return}
+  if(S[d]&&h<S[d][0]){el.className="state";el.textContent="Abrimos hoy a las 9";return}
+  for(let k=1;k<=7;k++){const nd=(d+k)%7;if(S[nd]){el.className="state";el.textContent=k===1?"Abrimos mañana":"Abrimos el "+nombre[nd];return}}
+}
+horario();
+$("#mapBtn").addEventListener("click",()=>{
+  const f=$("#map iframe");f.src=f.dataset.src;$("#map").classList.add("live");
+});
 
 /* ---------- reserva ---------- */
 const d=$("#d"),today=new Date();
@@ -681,7 +520,7 @@ function render(){
   if(!d.value){box.innerHTML='<span class="hint">Elige primero una fecha.</span>';return}
   const w=new Date(d.value+"T00:00").getDay();
   if(w===0){box.innerHTML='<span class="hint">No atendemos los domingos.</span>';return}
-  const taken=JSON.parse(localStorage.getItem("citas")||"[]").filter(c=>c.fecha===d.value).map(c=>c.hora);
+  let taken=[];try{taken=JSON.parse(localStorage.getItem("citas")||"[]").filter(c=>c.fecha===d.value).map(c=>c.hora)}catch(e){}
   const now=new Date(),isToday=d.value===iso(now);
   (w===6?sat:weekday).forEach(h=>{
     const b=document.createElement("button");b.type="button";b.className="slot";b.textContent=h;
@@ -700,12 +539,13 @@ $("#f").addEventListener("submit",e=>{
   v.forEach(([el,c])=>bad(el,c));
   const noHour=!hour;$("#slots").closest(".f").classList.toggle("bad",noHour);
   if(v.some(x=>x[1])||noHour)return;
-  const c=JSON.parse(localStorage.getItem("citas")||"[]");
+  let c=[];try{c=JSON.parse(localStorage.getItem("citas")||"[]")}catch(e){}
   c.push({nombre:n.value.trim(),tel:t.value.trim(),tratamiento:s.value,fecha:d.value,hora:hour});
-  localStorage.setItem("citas",JSON.stringify(c));
+  try{localStorage.setItem("citas",JSON.stringify(c))}catch(e){}
   const fecha=new Date(d.value+"T00:00").toLocaleDateString("es-PE",{weekday:"long",day:"numeric",month:"long"});
-  const msg=`Hola, quiero reservar una cita.\nNombre: ${n.value.trim()}\nTeléfono: ${t.value.trim()}\nTratamiento: ${s.value}\nFecha: ${fecha}\nHora: ${hour}`;
-  const url=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  const extra=Object.values(SEL).length?"\nTambién me interesa: "+Object.values(SEL).join(", "):"";
+  const msg="Hola, quiero reservar una cita.\nNombre: "+n.value.trim()+"\nTeléfono: "+t.value.trim()+"\nTratamiento: "+s.value+"\nFecha: "+fecha+"\nHora: "+hour+extra;
+  const url=waUrl(msg);
   $("#wa").href=url;$("#ok").style.display="block";
   window.open(url,"_blank","noopener");
   render();
