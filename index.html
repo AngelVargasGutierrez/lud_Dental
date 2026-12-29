@@ -133,8 +133,14 @@ button{font:inherit;color:inherit}
 .bmu{position:absolute;right:64px;top:-50px;z-index:2;width:62px;animation:peek 3.4s ease-in-out infinite;transform-origin:50% 100%}
 .btitle{font:400 clamp(2rem,6vw,2.8rem)/1 var(--display);color:var(--coral);padding-right:48px}
 .lead{margin:8px 0 12px;color:var(--muted);font-weight:500;font-size:.98rem}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.chips span{padding:3px 12px;border-radius:99px;background:#ffdcc9;color:var(--coral-deep);font:700 .8rem var(--body)}
+.order{background:#fff;border-radius:20px;padding:14px 18px 8px;margin-bottom:14px;box-shadow:0 10px 30px -22px rgba(120,60,40,.6)}
+.order h3{display:flex;justify-content:space-between;align-items:center;font:700 1rem var(--body);margin-bottom:4px}
+.order h3 button{border:0;background:none;color:var(--coral-deep);font:700 .85rem var(--body);text-decoration:underline;cursor:pointer;padding:6px}
+.oi{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-weight:600}
+.oi small{display:block;color:var(--muted);font-weight:500;font-size:.8rem}
+.oi b{font:700 1rem var(--mono);color:var(--coral-deep);white-space:nowrap}
+.oi .q{font:700 .85rem var(--mono);color:var(--muted);margin-left:6px}
+.dtitle{font:700 1rem var(--body);margin:2px 4px 8px}
 form{background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 30px -22px rgba(120,60,40,.6)}
 label,.lab{display:block;font:700 .92rem var(--body);margin-bottom:6px}
 .f{margin-bottom:16px}
@@ -348,15 +354,11 @@ input:focus,select:focus{outline:0;border-color:var(--coral);box-shadow:0 0 0 4p
     <button class="bx" id="bClose" type="button" aria-label="Cerrar">&times;</button>
     <h2 class="btitle" id="bT">Reserva tu cita</h2>
     <p class="lead">Elige día y hora. Te confirmamos por WhatsApp. La primera consulta no tiene costo.</p>
-    <div class="chips" id="chips"></div>
+    <div class="order" id="order"></div>
+    <p class="dtitle">Tus datos</p>
     <form id="f" novalidate>
       <div class="f"><label for="n">Nombre completo</label><input id="n" autocomplete="name" placeholder="María Pérez"><div class="err">Escribe tu nombre completo.</div></div>
-      <div class="r2">
-        <div class="f"><label for="t">Teléfono</label><input id="t" type="tel" autocomplete="tel" placeholder="999 999 999"><div class="err">Escribe un teléfono de al menos 7 dígitos.</div></div>
-        <div class="f"><label for="s">Tratamiento</label>
-          <select id="s"><option value="">Selecciona uno</option><option>Brackets metálicos</option><option>Brackets estéticos</option><option>Alineadores invisibles</option><option>Limpieza dental</option><option>Ortodoncia infantil</option><option>Retenedores</option><option>Primera consulta</option></select>
-          <div class="err">Selecciona un tratamiento.</div></div>
-      </div>
+      <div class="f"><label for="t">Teléfono</label><input id="t" type="tel" autocomplete="tel" placeholder="999 999 999"><div class="err">Escribe un teléfono de al menos 7 dígitos.</div></div>
       <div class="f"><label for="d">Fecha</label><input id="d" type="date"><div class="err">Elige un día de lunes a sábado.</div></div>
       <div class="f"><span class="lab">Hora</span><div class="slots" id="slots" role="group" aria-label="Horas disponibles"></div><div class="err">Elige una hora.</div></div>
       <button class="btn wa" style="width:100%" type="submit">Enviar solicitud por WhatsApp</button>
@@ -550,9 +552,9 @@ horario();
 /* ---------- reserva (ventana) ---------- */
 const dlg=$("#cita");
 function openBook(){
-  const list=Object.values(SEL),sel=$("#s");
-  $("#chips").innerHTML=list.map(x=>"<span>"+x.n+(x.q>1?" ×"+x.q:"")+"</span>").join("");
-  if(list.length){const nm=list[0].n;let m=[...sel.options].find(o=>o.text===nm);if(!m){m=new Option(nm,nm);sel.add(m,1)}sel.value=m.value}
+  const ids=Object.keys(SEL);
+  $("#order").innerHTML='<h3>Tu pedido <button type="button" id="chg">Cambiar</button></h3>'+(ids.length?ids.map(i=>'<div class="oi"><span>'+SEL[i].n+'<span class="q">×'+SEL[i].q+'</span></span><b>'+PRICE[i]+'</b></div>').join(""):'<div class="oi"><span>Primera consulta<small>Diagnóstico digital, sin compromiso</small></span><b>Sin costo</b></div>');
+  $("#chg").onclick=()=>{dlg.close();$("#tratamientos").scrollIntoView({behavior:RM?"auto":"smooth"})};
   $("#ok").style.display="none";
   if(!dlg.open)dlg.showModal();
 }
@@ -585,18 +587,18 @@ render();
 const bad=(el,c)=>el.closest(".f").classList.toggle("bad",c);
 $("#f").addEventListener("submit",e=>{
   e.preventDefault();
-  const n=$("#n"),t=$("#t"),s=$("#s");
-  const v=[[n,n.value.trim().length<3],[t,t.value.replace(/\D/g,"").length<7],[s,!s.value],[d,!d.value||new Date(d.value+"T00:00").getDay()===0]];
+  const n=$("#n"),t=$("#t");
+  const v=[[n,n.value.trim().length<3],[t,t.value.replace(/\D/g,"").length<7],[d,!d.value||new Date(d.value+"T00:00").getDay()===0]];
   v.forEach(([el,c])=>bad(el,c));
   const noHour=!hour;$("#slots").closest(".f").classList.toggle("bad",noHour);
   if(v.some(x=>x[1])||noHour)return;
   let c=[];try{c=JSON.parse(localStorage.getItem("citas")||"[]")}catch(e){}
-  c.push({nombre:n.value.trim(),tel:t.value.trim(),tratamiento:s.value,fecha:d.value,hora:hour});
+  c.push({nombre:n.value.trim(),tel:t.value.trim(),tratamiento:Object.keys(SEL).length?Object.values(SEL).map(x=>x.n+" x"+x.q).join(", "):"Primera consulta",fecha:d.value,hora:hour});
   try{localStorage.setItem("citas",JSON.stringify(c))}catch(e){}
   const fecha=new Date(d.value+"T00:00").toLocaleDateString("es-PE",{weekday:"long",day:"numeric",month:"long"});
   const ids=Object.keys(SEL);
-  const extra=ids.length?"\n\nTratamientos que me interesan:\n"+ids.map(i=>"• "+SEL[i].n+(SEL[i].q>1?" ×"+SEL[i].q:"")+" ("+PRICE[i]+")").join("\n"):"";
-  const msg="Hola, quiero reservar una cita en Lud.\n\n*Nombre:* "+n.value.trim()+"\n*Teléfono:* "+t.value.trim()+"\n*Tratamiento:* "+s.value+"\n*Fecha:* "+fecha+"\n*Hora:* "+hour+extra+"\n\nQuedo atento(a) a su confirmación. Gracias.";
+  const pedido=ids.length?ids.map(i=>"• "+SEL[i].n+(SEL[i].q>1?" ×"+SEL[i].q:"")+" ("+PRICE[i]+")").join("\n"):"• Primera consulta (sin costo)";
+  const msg="Hola, quiero reservar una cita en Lud.\n\n*Mi pedido:*\n"+pedido+"\n\n*Nombre:* "+n.value.trim()+"\n*Teléfono:* "+t.value.trim()+"\n*Fecha:* "+fecha+"\n*Hora:* "+hour+"\n\nQuedo atento(a) a su confirmación. Gracias.";
   const url=waUrl(msg);
   $("#wa").href=url;$("#ok").style.display="block";
   window.open(url,"_blank","noopener");
